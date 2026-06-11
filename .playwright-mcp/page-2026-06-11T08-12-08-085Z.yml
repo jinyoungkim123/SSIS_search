@@ -1,0 +1,112 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.2
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 지침 매칭 및 기획서
+        - listitem [ref=e9] [cursor=pointer]: 3. 최종 기획서 완성
+    - generic [ref=e10]: 강과장님 전용 업무시스템 v3.2
+  - generic [ref=e11]:
+    - generic [ref=e12]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e13]'
+      - paragraph [ref=e14]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.2)
+    - generic [ref=e16]:
+      - generic [ref=e17]: 📡 데이터 수집 및 동향 탐색 설정
+      - generic [ref=e18]:
+        - generic [ref=e19]: 🤖 Gemini API Key
+        - textbox "AIza... 입력 시 AI가 주제명 의미분석 + 기획서 자동작성" [active] [ref=e20]
+        - button "👁" [ref=e21] [cursor=pointer]
+        - link "무료 발급 →" [ref=e22] [cursor=pointer]:
+          - /url: https://aistudio.google.com/app/apikey
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - generic [ref=e25]: 데이터 수집처
+          - generic [ref=e26]:
+            - generic [ref=e27] [cursor=pointer]:
+              - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e28]
+              - text: 네이버·Google 뉴스 (실시간)
+            - generic [ref=e29] [cursor=pointer]:
+              - radio "복지부 공식 보도자료" [ref=e30]
+              - text: 복지부 공식 보도자료
+        - generic [ref=e31]:
+          - generic [ref=e32]: 관심 검색어
+          - textbox "비워두면 TOP 5 자동 발굴" [ref=e33]: 기초연금
+        - generic [ref=e34]:
+          - generic [ref=e35]: 조회 기간
+          - combobox [ref=e36]:
+            - option "최근 1주일"
+            - option "최근 1개월"
+            - option "최근 3개월"
+            - option "직접 지정" [selected]
+        - generic [ref=e37]:
+          - generic [ref=e38]: 기간 직접 지정
+          - generic [ref=e39]:
+            - textbox [ref=e40]: 2025-01-01
+            - generic [ref=e41]: ~
+            - textbox [ref=e42]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석 실행" [ref=e43] [cursor=pointer]
+      - generic [ref=e44]:
+        - generic [ref=e46]: 📊 핵심 키워드 빈도 분석 (수집 기사 전체 제목 기반)
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - text: 📋 추천 분석 주제 목록
+              - generic [ref=e52]: 총 100건
+            - generic [ref=e53]: 행을 클릭하면 해당 기사 목록이 표시됩니다
+          - table [ref=e54]:
+            - rowgroup [ref=e55]:
+              - row "순위 분석 주제명 기사 수 비율 선택" [ref=e56]:
+                - columnheader "순위" [ref=e57]
+                - columnheader "분석 주제명" [ref=e58]
+                - columnheader "기사 수" [ref=e59]
+                - columnheader "비율" [ref=e60]
+                - columnheader "선택" [ref=e61]
+            - rowgroup [ref=e62]:
+              - row "1 기초연금 소득인정액 기준(228만원) — 노인 관련 취약가구 수혜 실태 분석 30 100% 선택" [ref=e63]:
+                - cell "1" [ref=e64]:
+                  - generic [ref=e65]: "1"
+                - cell "기초연금 소득인정액 기준(228만원) — 노인 관련 취약가구 수혜 실태 분석" [ref=e66]
+                - cell "30" [ref=e67]
+                - cell "100%" [ref=e68]:
+                  - generic [ref=e71]: 100%
+                - cell "선택" [ref=e72]:
+                  - button "선택" [ref=e73] [cursor=pointer]
+              - row "2 기초연금 소득 기준 228만원 — 노인 대상 수혜 격차 및 탈락 가구 분석 25 83% 선택" [ref=e74]:
+                - cell "2" [ref=e75]:
+                  - generic [ref=e76]: "2"
+                - cell "기초연금 소득 기준 228만원 — 노인 대상 수혜 격차 및 탈락 가구 분석" [ref=e77]
+                - cell "25" [ref=e78]
+                - cell "83%" [ref=e79]:
+                  - generic [ref=e82]: 83%
+                - cell "선택" [ref=e83]:
+                  - button "선택" [ref=e84] [cursor=pointer]
+              - row "3 기초연금 지급액 인상·조정 시 국민연금 기준(2.3%) 수급 변동 시뮬레이션 14 47% 선택" [ref=e85]:
+                - cell "3" [ref=e86]:
+                  - generic [ref=e87]: "3"
+                - cell "기초연금 지급액 인상·조정 시 국민연금 기준(2.3%) 수급 변동 시뮬레이션" [ref=e88]
+                - cell "14" [ref=e89]
+                - cell "47%" [ref=e90]:
+                  - generic [ref=e93]: 47%
+                - cell "선택" [ref=e94]:
+                  - button "선택" [ref=e95] [cursor=pointer]
+              - row "4 기초연금 기준·노인 지역별 수혜 불균형 및 사각지대 공간 분포 분석 14 47% 선택" [ref=e96]:
+                - cell "4" [ref=e97]:
+                  - generic [ref=e98]: "4"
+                - cell "기초연금 기준·노인 지역별 수혜 불균형 및 사각지대 공간 분포 분석" [ref=e99]
+                - cell "14" [ref=e100]
+                - cell "47%" [ref=e101]:
+                  - generic [ref=e104]: 47%
+                - cell "선택" [ref=e105]:
+                  - button "선택" [ref=e106] [cursor=pointer]
+              - row "5 행복이음 원천 데이터 기반 기초연금 인상(2.3%) × 월부터 교차 분석 12 40% 선택" [ref=e107]:
+                - cell "5" [ref=e108]:
+                  - generic [ref=e109]: "5"
+                - cell "행복이음 원천 데이터 기반 기초연금 인상(2.3%) × 월부터 교차 분석" [ref=e110]
+                - cell "12" [ref=e111]
+                - cell "40%" [ref=e112]:
+                  - generic [ref=e115]: 40%
+                - cell "선택" [ref=e116]:
+                  - button "선택" [ref=e117] [cursor=pointer]
+        - button "선택 주제로 기획서 작성 ──>" [ref=e119] [cursor=pointer]

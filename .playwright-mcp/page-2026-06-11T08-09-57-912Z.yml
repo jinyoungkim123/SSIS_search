@@ -1,0 +1,187 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.2
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 지침 매칭 및 기획서
+        - listitem [ref=e9] [cursor=pointer]: 3. 최종 기획서 완성
+    - generic [ref=e10]: 강과장님 전용 업무시스템 v3.2
+  - generic [ref=e11]:
+    - generic [ref=e12]:
+      - 'heading "Phase 2: 지침 매칭 & AI 기획서" [level=1] [ref=e226]'
+      - paragraph [ref=e14]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.2)
+    - generic [ref=e208]:
+      - generic [ref=e209]: 📚 복지부 지침서 매칭 & 🤖 AI 기획서 자동 생성
+      - generic [ref=e210]:
+        - generic [ref=e211]: 선택 주제
+        - generic [ref=e212]: 기초연금 소득인정액 기준(228만원) — 노인 관련 취약가구 수혜 실태 분석
+      - generic [ref=e213]:
+        - generic [ref=e214]:
+          - generic [ref=e215]:
+            - text: 📁 welfare_docs/ 인식된 지침서
+            - button "🔄" [ref=e216] [cursor=pointer]
+          - generic [ref=e217]:
+            - generic [ref=e218]: 📄 2026_노인보건복지사업안내(1권).txt
+            - generic [ref=e219]: 📄 고독사예방관리지침_2025.txt
+            - generic [ref=e220]: 📄 국민기초생활보장사업안내_2025.txt
+            - generic [ref=e221]: 📄 기초연금사업안내_2025.txt
+        - button "🔍 지침서 자동 매칭 실행" [ref=e222] [cursor=pointer]
+      - generic [ref=e227]:
+        - generic [ref=e228]:
+          - text: ✅ 매칭 결과
+          - generic [ref=e229]: 3개 파일 매칭
+        - generic [ref=e230]:
+          - generic [ref=e231]:
+            - generic [ref=e232]:
+              - generic [ref=e233]: 📄 2026_노인보건복지사업안내(1권).txt
+              - generic [ref=e234]: 관련도 3259점 · 청크 1개
+            - generic [ref=e235]:
+              - generic [ref=e236]: "관련 규정 #1"
+              - generic [ref=e237]:
+                - text: 목차 목차 2026년
+                - mark [ref=e238]: 노인
+                - text: 보건복지 사업안내(Ⅰ) 1
+                - mark [ref=e239]: 노인
+                - text: 복지 일반현황 1- 1 2026년 주요사업 변경내용 ··················································· 3 1- 2 2026년
+                - mark [ref=e240]: 노인
+                - text: 보건복지사업
+                - mark [ref=e241]: 수혜
+                - mark [ref=e242]: 기준
+                - text: ···································· 28 2
+                - mark [ref=e243]: 노인
+                - text: 사회활동 및 여가활동 지원 2- 1
+                - mark [ref=e244]: 노인
+                - text: 일자리 및 사회활동 지원사업 ······································· 33 2-2
+                - mark [ref=e245]: 노인
+                - text: 자원봉사 활성화 ··························································· 5 2 2- 3 경로당 운영 ·····························...
+          - generic [ref=e246]:
+            - generic [ref=e247]:
+              - generic [ref=e248]: 📄 기초연금사업안내_2025.txt
+              - generic [ref=e249]: 관련도 41점 · 청크 3개
+            - generic [ref=e250]:
+              - generic [ref=e251]: "관련 규정 #1"
+              - generic [ref=e252]:
+                - text: "#"
+                - mark [ref=e253]: 기초연금
+                - text: "사업안내 (2025년) ## 제1장 사업 개요 ### 1. 목적"
+                - mark [ref=e254]: 기초연금
+                - text: 은
+                - mark [ref=e255]: 노인
+                - text: 의 생활안정을 지원하고 복지를 증진함을 목적으로 한다. 65세 이상
+                - mark [ref=e256]: 노인
+                - text: 중 가구의
+                - mark [ref=e257]: 소득인정액
+                - text: 이 선정
+                - mark [ref=e258]: 기준
+                - text: 액 이하인 자에게
+                - mark [ref=e259]: 기초연금
+                - text: "을 지급한다. ### 2. 법적 근거 「"
+                - mark [ref=e260]: 기초연금
+                - text: 법」 제1조, 「
+                - mark [ref=e261]: 기초연금
+                - text: 법 시행령」, 「
+                - mark [ref=e262]: 기초연금
+                - text: "법 시행규칙」 ## 제2장 수급 대상 및 선정"
+                - mark [ref=e263]: 기준
+                - text: "### 1. 수급 대상 - 연령"
+                - mark [ref=e264]: 기준
+                - text: ": 신청일 현재 만 65세 이상인 자 - 소득"
+                - mark [ref=e265]: 기준
+                - text: ":"
+                - mark [ref=e266]: 소득인정액
+                - text: 이 선정
+                - mark [ref=e267]: 기준
+                - text: 액 이하인 자 - 2025년 선정
+                - mark [ref=e268]: 기준
+                - text: "액: 단독가구 228"
+                - mark [ref=e269]: 만원
+                - text: ", 부부가구 364.8"
+                - mark [ref=e270]: 만원
+                - text: "- 국적"
+                - mark [ref=e271]: 기준
+                - text: ": 대한민국 국적 보유, 국내 거주 ### 2. 제외 대상 - 공무원연금, 사립학교교직원연금, 군인연금, 별정우체국연금 수급권자 및 배우자 - ..."
+            - generic [ref=e272]:
+              - generic [ref=e273]: "관련 규정 #2"
+              - generic [ref=e274]:
+                - text: "**재산의 소득환산액 = {(재산 - 기본재산액 - 부채) × 소득환산율} / 12** - 기본재산액: 대도시 1억 3,500"
+                - mark [ref=e275]: 만원
+                - text: ", 중소도시 8,500"
+                - mark [ref=e276]: 만원
+                - text: ", 농어촌 7,250"
+                - mark [ref=e277]: 만원
+                - text: "- 소득환산율: 연 4% (월 환산 적용) ## 제3장 급여 수준 ### 1. 2025년"
+                - mark [ref=e278]: 기준
+                - text: "월 급여액 - 단독가구 최대: 342,510원 - 부부가구 최대: 548,000원 (각 274,000원) ### 2. 국민연금 연계 감액 - 국민연금 수급액이"
+                - mark [ref=e279]: 기준
+                - text: 연금액의 150%(513,765원)를 초과하는 경우 감액 - 부부 2인 모두
+                - mark [ref=e280]: 기초연금
+                - text: "수급 시 각각 20% 감액 (부부감액) ### 3. 소득역전방지 감액 -"
+                - mark [ref=e281]: 소득인정액
+                - text: +
+                - mark [ref=e282]: 기초연금
+                - text: 액이 선정
+                - mark [ref=e283]: 기준
+                - text: "액 이하가 되도록 조정 ## 제4장 신청 및 지급 절차 ### 1. 신청 방법 - 주소..."
+            - generic [ref=e284]:
+              - generic [ref=e285]: "관련 규정 #3"
+              - generic [ref=e286]: "### 3. 조사 및 지급 - 조사기간: 30일 이내 (60일 연장 가능) - 지급일: 매월 25일 (공휴일인 경우 전날) ## 제5장 이의신청 및 불복 - 처분이 있음을 안 날로부터 90일 이내 이의신청 - 이의신청 결정에 불복하는 경우 행정소송 제기 가능 ## 제6장 복지부 데이터 연계 ### 사회보장정보시스템(행복이음) 연계 항목 - 가구원 정보: BRKDWN_HH_ID (가구 ID), MEMB_NO (가구원 수) - 소득 정보: EARN_AMT (근로소득), ETC_INCM_AMT (기타소득) - 재산 정보: GEN_ASSET_AMT (일반재산), FIN_ASSET_AMT (금융재산) - 공적이전소득: NAT_PEN_AMT (국민연금), CIVIL_PEN_AMT (공무원연금) - 수급 이력: BSCP..."
+          - generic [ref=e287]:
+            - generic [ref=e288]:
+              - generic [ref=e289]: 📄 국민기초생활보장사업안내_2025.txt
+              - generic [ref=e290]: 관련도 20점 · 청크 4개
+            - generic [ref=e291]:
+              - generic [ref=e292]: "관련 규정 #1"
+              - generic [ref=e293]:
+                - text: "# 국민기초생활보장사업안내 (2025년) ## 제1장 사업 개요 ### 1. 목적 생활이 어려운 사람에게 필요한 급여를 실시하여 이들의 최저생활을 보장하고 자활을 지원한다. ### 2. 급여 종류 생계급여, 의료급여, 주거급여, 교육급여, 해산급여, 장제급여, 자활급여 ## 제2장 수급자 선정"
+                - mark [ref=e294]: 기준
+                - text: "### 1."
+                - mark [ref=e295]: 소득인정액
+                - mark [ref=e296]: 기준
+                - text: (2025년
+                - mark [ref=e297]: 기준
+                - text: 중위소득) | 급여 종류 | 선정
+                - mark [ref=e298]: 기준
+                - text: "| 4인 가구"
+                - mark [ref=e299]: 기준
+                - text: "| |-----------|----------|---------------| | 생계급여 | 중위소득 32% | 1,718,674원 | | 의료급여 | 중위소득 40% | 2,148,343원 | | 주거급여 | 중위소득 48% | 2,578,011원 | | 교육급여 | 중위소득 50% | 2,68..."
+            - generic [ref=e300]:
+              - generic [ref=e301]: "관련 규정 #2"
+              - generic [ref=e302]:
+                - text: "### 2. 가구원 수별 중위소득 (2025년) | 가구원 수 |"
+                - mark [ref=e303]: 기준
+                - text: "중위소득 | |-----------|--------------| | 1인 | 2,392,013원 | | 2인 | 3,932,658원 | | 3인 | 5,025,353원 | | 4인 | 6,097,773원 | | 5인 | 7,108,192원 | ### 3. 부양의무자"
+                - mark [ref=e304]: 기준
+                - text: "- **생계·의료급여**: 수급자 가구에 부양의무자(1촌 직계혈족, 배우자)가 없거나, 있어도 부양 능력이 없는 경우 - 부양의무자 연소득 1억원 초과 또는 재산 9억원 초과 시 부양 능력 있음으로 판정 - 예외:"
+                - mark [ref=e305]: 노인
+                - text: "가구(65세 이상), 중증장애인, 30세 미만 한부모 등 특례 적용 - **주거·교육급여**: 부양의무자"
+                - mark [ref=e306]: 기준
+                - text: "폐지 (2021년부터) ## 제3장 ..."
+            - generic [ref=e307]:
+              - generic [ref=e308]: "관련 규정 #3"
+              - generic [ref=e309]:
+                - text: "### 3. 주거급여 (임차가구"
+                - mark [ref=e310]: 기준
+                - text: "급여액, 2025년) | 가구원 수 | 1급지(서울) | 2급지(경기·인천) | 3급지(광역시) | 4급지(그 외) | |-----------|-------------|-----------------|--------------|--------------| | 1인 | 341,000원 | 268,000원 | 216,000원 | 178,000원 | | 2인 | 382,000원 | 300,000원 | 240,000원 | 201,000원 | | 4인 | 480,000원 | 375,000원 | 302,000원 | 254,000원 | ## 제4장 통합급여 관리 ### 1. 차상위계층 지원 -"
+                - mark [ref=e311]: 소득인정액
+                - mark [ref=e312]: 기준
+                - text: 중위소득 50% 이하이나 수급자가 아닌 계층 - 차상위 본인부담경감, 차상위...
+            - generic [ref=e313]:
+              - generic [ref=e314]: "관련 규정 #4"
+              - generic [ref=e315]:
+                - text: "### 행복이음 기초생활보장 관련 주요 변수 - RCPTN_TP_CD: 수급 유형 코드 (1: 생계, 2: 의료, 3: 주거, 4: 교육) - INCM_RECOG_AMT:"
+                - mark [ref=e316]: 소득인정액
+                - text: "- STND_MDNINC_RT:"
+                - mark [ref=e317]: 기준
+                - text: "중위소득 대비 비율 - LVLHD_BNCFR_YN: 생계급여 수급 여부 - MED_BNCFR_YN: 의료급여 수급 여부 - HSNG_BNCFR_YN: 주거급여 수급 여부 - EDC_BNCFR_YN: 교육급여 수급 여부 - SUPPRT_OBLGT_YN: 부양의무자 존재 여부 - SUPPRT_ABLTY_CD: 부양능력 판정 코드 - HH_MEMB_CNT: 가구원 수 - CRISIS_STAGE_CD: 위기 단계 코드 (0: 일반, 1: 잠재위기, 2: 위기, 3: 심각)"
+        - generic [ref=e318]:
+          - generic [ref=e319]: 🤖 AI 분석 기획서 자동 생성
+          - generic [ref=e320]:
+            - generic [ref=e321]: "🎯 분석 주제: 기초연금 소득인정액 기준(228만원) — 노인 관련 취약가구 수혜 실태 분석"
+            - generic [ref=e322]: "📰 수집 기사: 10건"
+            - generic [ref=e323]: "📄 매칭 지침서: 2026_노인보건복지사업안내(1권).txt, 기초연금사업안내_2025.txt, 국민기초생활보장사업안내_2025.txt"
+            - generic [ref=e324]: "📝 추출 규정 청크: 8개"
+            - generic [ref=e325]: "🤖 생성 방식: 템플릿 기반 (API Key 미입력)"
+          - button "✨ AI 분석 기획서 생성 시작" [ref=e326] [cursor=pointer]
+          - button "◁ 이전" [ref=e328] [cursor=pointer]

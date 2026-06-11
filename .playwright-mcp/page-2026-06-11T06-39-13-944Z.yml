@@ -1,0 +1,166 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.0
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 주제 채택 및 초안
+        - listitem [ref=e9] [cursor=pointer]: 3. 복지부 지침 매칭
+        - listitem [ref=e10] [cursor=pointer]: 4. 기획서 고도화 완료
+    - generic [ref=e11]: 강과장님 전용 업무시스템 v3.0
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e14]'
+      - paragraph [ref=e15]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.0)
+    - generic [ref=e17]:
+      - heading "데이터 수집 및 동향 탐색 설정" [level=3] [ref=e18]
+      - generic [ref=e19]:
+        - generic [ref=e20]: 데이터 수집처 선택
+        - generic [ref=e21]:
+          - generic [ref=e22] [cursor=pointer]:
+            - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e23]
+            - text: 네이버·Google 뉴스 (실시간)
+          - generic [ref=e24] [cursor=pointer]:
+            - radio "복지부 공식 보도자료" [ref=e25]
+            - text: 복지부 공식 보도자료
+      - generic [ref=e26]:
+        - generic [ref=e27]: 관심 검색어 입력
+        - textbox "빈칸인 경우 보건복지 종합 TOP 5 자동 발굴" [ref=e28]
+      - generic [ref=e29]:
+        - generic [ref=e30]: 조회 기간 설정
+        - combobox [ref=e31]:
+          - option "최근 1개월"
+          - option "최근 1주일"
+          - option "최근 3개월"
+          - option "특정 기간 직접 설정" [selected]
+      - generic [ref=e32]:
+        - generic [ref=e33]: 특정 기간 지정
+        - generic [ref=e34]:
+          - textbox [ref=e35]: 2025-01-01
+          - generic [ref=e36]: ~
+          - textbox [ref=e37]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석" [ref=e38] [cursor=pointer]
+      - generic [ref=e39]:
+        - heading "📋 한국사회보장정보원 시스템 데이터 매칭성 기준 추천 주제 (총 334건 수집)" [level=4] [ref=e40]
+        - generic [ref=e41]:
+          - generic [ref=e42] [cursor=pointer]:
+            - generic [ref=e43]: "[2025년 종합 과제] 고독사 예방 및 위기가구 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e44]: 관련 기사 99건
+          - generic [ref=e45] [cursor=pointer]:
+            - generic [ref=e46]: "[2025년 종합 과제] 기초연금 및 노인 소득보장 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e47]: 관련 기사 95건
+          - generic [ref=e48] [cursor=pointer]:
+            - generic [ref=e49]: "[2025년 종합 과제] 생계급여 및 기초생활보장 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e50]: 관련 기사 38건
+          - generic [ref=e51] [cursor=pointer]:
+            - generic [ref=e52]: "[2025년 종합 과제] 아동·청소년 복지 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e53]: 관련 기사 32건
+          - generic [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]: "[2025년 종합 과제] 의료급여 및 부양의무자 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e56]: 관련 기사 23건
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]: 🔍 다빈도 상세주제 기준 자료 출처 리스트
+            - generic [ref=e62]: 총 99건
+          - table [ref=e63]:
+            - rowgroup [ref=e64]:
+              - row "출처(기관) 기사/자료 제목 일자 원문 링크" [ref=e65]:
+                - columnheader "출처(기관)" [ref=e66]
+                - columnheader "기사/자료 제목" [ref=e67]
+                - columnheader "일자" [ref=e68]
+                - columnheader "원문 링크" [ref=e69]
+            - rowgroup [ref=e70]:
+              - row "경향신문 65세 이상 1인가구 월소득 228만원 이하면 기초연금 받는다 2025-01-01 원문 뉴스 보기 🔗" [ref=e71]:
+                - cell "경향신문" [ref=e72]
+                - cell "65세 이상 1인가구 월소득 228만원 이하면 기초연금 받는다" [ref=e73]:
+                  - generic [ref=e74]: 65세 이상 1인가구 월소득 228만원 이하면 기초연금 받는다
+                - cell "2025-01-01" [ref=e75]
+                - cell "원문 뉴스 보기 🔗" [ref=e76]:
+                  - link "원문 뉴스 보기 🔗" [ref=e77] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiWkFVX3lxTE9uSU9yQVJvS0I5ZHNtT2Y1TDgxaGN2SDlLQ0trWVdsNWNyYWx4aERycThZaW1MYlFCeHMybnVxM0FkMjlyQXdIdzBMNjBRMC1Gb19qMnNKUkJEQdIBX0FVX3lxTFBQTTdHTHltWGp3dVp3UVJfS0RVVXp6ZFRMNE95OXpmWTFWYW9uQ1VsTHpSRnA4YVhkYzhuWTB3SF8tekFzZV9scVMtUjFQdTJhandaWWFzVGg3RldrRXBZ?oc=5
+              - row "gonggam.korea.kr 기초연금 수급 기준 완화 1인가구 월 228만 원 이하 2025-01-02 원문 뉴스 보기 🔗" [ref=e78]:
+                - cell "gonggam.korea.kr" [ref=e79]
+                - cell "기초연금 수급 기준 완화 1인가구 월 228만 원 이하" [ref=e80]:
+                  - generic [ref=e81]: 기초연금 수급 기준 완화 1인가구 월 228만 원 이하
+                - cell "2025-01-02" [ref=e82]
+                - cell "원문 뉴스 보기 🔗" [ref=e83]:
+                  - link "원문 뉴스 보기 🔗" [ref=e84] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMixwFBVV95cUxNeTRnZjRGT2JNdnNEUUF1ckxUNHRGdkFTaURkb2FORlBNUC1OSUU4amlvWGpzNjVlamNhdENNZjlYa0V6UWdVZlhkTjVScTVPTThvclpta3IxaXRsVU93cGF6cVR4Vnc3NVBrb3VEalE1bXlTUzBnVGtfS2VVX1hYYVpmNGtwQnNLV2NwYXRreXBNZndaOEwyWE9wNWZyanE0SWg3UWF3MF96SGxNOVFGQjR4blNvTjNFbFhlNDAta2VZQi1GeUtV?oc=5
+              - row "머니투데이 노인 1인가구, 올해 이 금액 안되면 '기초연금' 받는다…얼마? 2025-01-01 원문 뉴스 보기 🔗" [ref=e85]:
+                - cell "머니투데이" [ref=e86]
+                - cell "노인 1인가구, 올해 이 금액 안되면 '기초연금' 받는다…얼마?" [ref=e87]:
+                  - generic [ref=e88]: 노인 1인가구, 올해 이 금액 안되면 '기초연금' 받는다…얼마?
+                - cell "2025-01-01" [ref=e89]
+                - cell "원문 뉴스 보기 🔗" [ref=e90]:
+                  - link "원문 뉴스 보기 🔗" [ref=e91] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMia0FVX3lxTE5CYWJkekRibFgyNkxTSFdSWUFueDI0YXQzTkE2cUpudFFGcE5DOXFUalA5eEVnR1VYbG5jQkZBa29VcEpBcGZHZ2RBY05SdDFtTjZmSHdSblQ3Q3ZVU0l0Mi1qdEQ5c1c3clhn0gFwQVVfeXFMTUtJN2hnek4xUzZQdjkxSGdWbXBhYTZ4NHlSVDY4NkhrZFhiQzY0eWFFbjVwV0NhdlpiYXh3RENoSlcxNzVhUERaZ09jNC03cnlZYnBWQUh1Mm5nZ25Ib0JXTzFFTlFZRHNES3ZzM3R2Rg?oc=5
+              - row "ntoday.co.kr 올해부터 ‘노인 1인가구’ 월 소득 228만원 이하면 기초연금 수령 2025-01-02 원문 뉴스 보기 🔗" [ref=e92]:
+                - cell "ntoday.co.kr" [ref=e93]
+                - cell "올해부터 ‘노인 1인가구’ 월 소득 228만원 이하면 기초연금 수령" [ref=e94]:
+                  - generic [ref=e95]: 올해부터 ‘노인 1인가구’ 월 소득 228만원 이하면 기초연금 수령
+                - cell "2025-01-02" [ref=e96]
+                - cell "원문 뉴스 보기 🔗" [ref=e97]:
+                  - link "원문 뉴스 보기 🔗" [ref=e98] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMia0FVX3lxTE53NTNtUEtmOElQQkwyX0swMGJyQk1VTmV2WHJJNVg5MUoxZ3JadDYxeG9rSVNBQzFoNVRYaGpTZVlTUmFIb1I5cDkzajJBaWl6Sjhzb0tPRTZ2N0RMeDlBb0h4OXM1cmkxLXU40gFvQVVfeXFMTmMxVV8tNmVoMWVXRjhJYlU5ZWdxUWJud05aM2lSOGVWR0RLTEFrenoyX29GU2p0SUZNcjBPV1BKUUtSMHJjM2diZDdVbWNnQ3dUQTlsVnBRTUlVLTZHVHVtLUNyWHhOMmptWEVib1BB?oc=5
+              - row "한겨레 고령 1인가구, 올해 소득 월 228만원 이하면 기초연금 받는다 2025-01-02 원문 뉴스 보기 🔗" [ref=e99]:
+                - cell "한겨레" [ref=e100]
+                - cell "고령 1인가구, 올해 소득 월 228만원 이하면 기초연금 받는다" [ref=e101]:
+                  - generic [ref=e102]: 고령 1인가구, 올해 소득 월 228만원 이하면 기초연금 받는다
+                - cell "2025-01-02" [ref=e103]
+                - cell "원문 뉴스 보기 🔗" [ref=e104]:
+                  - link "원문 뉴스 보기 🔗" [ref=e105] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiZkFVX3lxTE9sb01zM3VwRm1SUmlpa3IwaDVibDl6alJQZjBJbXRoSGZvSWRPcHVpeHdrQ29TdmV4Y2hXamF2MWh1dkQweEs2dXd6SFcwSm5DQ01haU5IZFBIbEhmRXdra2xGd3FCQQ?oc=5
+              - row "조선일보 소리 없는 죽음… 고독사, 마지막까지 외로운 사람들 [긁?] 2025-03-17 원문 뉴스 보기 🔗" [ref=e106]:
+                - cell "조선일보" [ref=e107]
+                - cell "소리 없는 죽음… 고독사, 마지막까지 외로운 사람들 [긁?]" [ref=e108]:
+                  - generic [ref=e109]: 소리 없는 죽음… 고독사, 마지막까지 외로운 사람들 [긁?]
+                - cell "2025-03-17" [ref=e110]
+                - cell "원문 뉴스 보기 🔗" [ref=e111]:
+                  - link "원문 뉴스 보기 🔗" [ref=e112] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMikAFBVV95cUxPRmtMNE81Z3hBNUV0bkZ4YjAyNTN2V1ltQTdUYng1RkFnRVd0R3o4aVZsNUV4QWJ4eEZyaTB0RHVUT1FXSVFwTTVHT3I5Z29FdTFTcjJOZ3k0UU5ERE1CVGpwUGFOYkdrNXNGVzU0aGxOWXpXbGFfOHRQSS1aNGFVd3hRYjN3eDdQZTMtaC11dXg?oc=5
+              - row "일렉트릭파워 한전, AI 기반 고독사 예방 서비스로 12명의 소중한 생명 살려 2025-04-08 원문 뉴스 보기 🔗" [ref=e113]:
+                - cell "일렉트릭파워" [ref=e114]
+                - cell "한전, AI 기반 고독사 예방 서비스로 12명의 소중한 생명 살려" [ref=e115]:
+                  - generic [ref=e116]: 한전, AI 기반 고독사 예방 서비스로 12명의 소중한 생명 살려
+                - cell "2025-04-08" [ref=e117]
+                - cell "원문 뉴스 보기 🔗" [ref=e118]:
+                  - link "원문 뉴스 보기 🔗" [ref=e119] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiZkFVX3lxTFBkbjBaWWlSTTA4MVBERnNsazk2Q1loVS0ybEE1UFlwWERWb1BNUGdDTjVfa1BOVFp1RUN6U2xVclo4WGhUaU1KT2loSW5oRHlzOV9mQi1WR3lWckxNaDJsTlRIR2Vydw?oc=5
+              - row "중앙일보 \"외로운 죽음 2만2000명\"…일본 고독사 80%가 남성이었다 2025-04-12 원문 뉴스 보기 🔗" [ref=e120]:
+                - cell "중앙일보" [ref=e121]
+                - cell "\"외로운 죽음 2만2000명\"…일본 고독사 80%가 남성이었다" [ref=e122]:
+                  - generic [ref=e123]: "\"외로운 죽음 2만2000명\"…일본 고독사 80%가 남성이었다"
+                - cell "2025-04-12" [ref=e124]
+                - cell "원문 뉴스 보기 🔗" [ref=e125]:
+                  - link "원문 뉴스 보기 🔗" [ref=e126] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiVkFVX3lxTFBUb05OS1BQakt6LXBZTUc5R0tDYXhkdlBnQWtzNHk2U1BqYTR3c1lIdlIxMEZ4aUs5OWdNRFI1elpWVG5rSWl3MkF6LTlCZmZWOXpQaE5B?oc=5
+              - row "연합뉴스 냉장고 문열림으로 국가유공자 안부 확인…고독사 예방대책 2025-04-02 원문 뉴스 보기 🔗" [ref=e127]:
+                - cell "연합뉴스" [ref=e128]
+                - cell "냉장고 문열림으로 국가유공자 안부 확인…고독사 예방대책" [ref=e129]:
+                  - generic [ref=e130]: 냉장고 문열림으로 국가유공자 안부 확인…고독사 예방대책
+                - cell "2025-04-02" [ref=e131]
+                - cell "원문 뉴스 보기 🔗" [ref=e132]:
+                  - link "원문 뉴스 보기 🔗" [ref=e133] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tdmJ4RDNLendjR0l4NFdfYWtuNnJyd1owNDNYSkhpTThGdnVEX1Jzal80MU9sVE4tZjVXeWF4TzJYTFBfV2ZtbDc1d0t5eEhxY0FQd1BWalR1UzDSAWBBVV95cUxOUlpZOHJUcnlFZkxZN0lwT3YwYnZFZmpZUldMTkF1cUhZZmNKcWZVWW5lRFdjWWM0QlZJSjdOZzlEVUhlV2k0MWZzVGtlUmlRdDdMRWIyVTg0Vkl5aFA4TU8?oc=5
+              - row "KBS 뉴스 일본은 하루에 60명씩 ‘고독사’…대부분 남성 2025-04-14 원문 뉴스 보기 🔗" [ref=e134]:
+                - cell "KBS 뉴스" [ref=e135]
+                - cell "일본은 하루에 60명씩 ‘고독사’…대부분 남성" [ref=e136]:
+                  - generic [ref=e137]: 일본은 하루에 60명씩 ‘고독사’…대부분 남성
+                - cell "2025-04-14" [ref=e138]
+                - cell "원문 뉴스 보기 🔗" [ref=e139]:
+                  - link "원문 뉴스 보기 🔗" [ref=e140] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fbHRzWF9pVVoxTklkZThVMlRmZWZUaUo5dS15REJ2ZG5odTVqT0JBemNlUnItS3FJc3JURkRQYVI2c2xXZUpmal9mV0VDZW1YWGF2VVhwSW9POHM?oc=5
+          - generic [ref=e141]:
+            - button "◁" [disabled] [ref=e142]
+            - button "1" [ref=e143] [cursor=pointer]
+            - button "2" [ref=e144] [cursor=pointer]
+            - button "3" [ref=e145] [cursor=pointer]
+            - button "4" [ref=e146] [cursor=pointer]
+            - button "5" [ref=e147] [cursor=pointer]
+            - button "6" [ref=e148] [cursor=pointer]
+            - button "7" [ref=e149] [cursor=pointer]
+            - generic [ref=e150]: ...10
+            - button "▷" [ref=e151] [cursor=pointer]
+            - generic [ref=e152]: 1 / 10
+        - button "선택 주제로 초안 작성 ──>" [ref=e58] [cursor=pointer]

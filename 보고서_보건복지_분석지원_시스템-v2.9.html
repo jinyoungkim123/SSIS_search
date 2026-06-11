@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보건복지 데이터 분석 지원 시스템 - v3.2</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #10b981;
+            --accent-light: #ecfdf5;
+            --text: #1f2937;
+            --bg: #f1f5f9;
+            --border: #e2e8f0;
+            --white: #ffffff;
+            --red: #ef4444;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+
+        /* ── Sidebar ── */
+        .sidebar { width: 260px; background: var(--white); border-right: 1px solid var(--border); padding: 20px 18px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+        .logo { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .status-badge { padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 20px; display: inline-block; background: var(--primary-light); color: var(--primary); }
+        .step-list { list-style: none; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        .step-item { padding: 10px 14px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); border-left: 3px solid transparent; cursor: pointer; transition: all .18s; }
+        .step-item:hover { background: #f1f5f9; color: var(--text); }
+        .step-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; border-left-color: var(--primary); }
+        .sidebar-footer { font-size: 11px; color: #94a3b8; text-align: center; padding-top: 10px; border-top: 1px solid var(--border); }
+
+        /* ── Main ── */
+        .main { flex: 1; padding: 28px 36px; overflow-y: auto; height: 100%; }
+        .page-header { margin-bottom: 22px; }
+        .page-header h1 { font-size: 22px; color: #111827; margin-bottom: 5px; }
+        .page-header p { font-size: 13px; color: var(--muted); }
+
+        /* ── Card ── */
+        .card { background: var(--white); border-radius: 10px; padding: 24px 26px; box-shadow: 0 1px 4px rgba(0,0,0,.06); border: 1px solid var(--border); margin-bottom: 18px; }
+        .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 18px; padding-left: 9px; border-left: 3px solid var(--accent); display: flex; align-items: center; gap: 7px; }
+
+        /* ── Form ── */
+        .form-row { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 16px; align-items: flex-start; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+        .radio-group { display: flex; gap: 18px; align-items: center; height: 36px; }
+        .radio-label { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+        input[type="text"].inp, select.inp { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: var(--white); outline: none; min-width: 220px; }
+        input[type="text"].inp:focus, select.inp:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(30,58,138,.1); }
+        .date-row { display: flex; gap: 8px; align-items: center; }
+        input[type="date"].inp-date { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; outline: none; }
+
+        /* ── Buttons ── */
+        .btn { border: none; padding: 9px 20px; font-size: 13px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: .18s; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-accent { background: var(--accent); color: #fff; }
+        .btn-accent:hover { background: #059669; }
+        .btn-gray { background: #64748b; color: #fff; }
+        .btn-gray:hover { background: #475569; }
+        .btn-blue { background: #0284c7; color: #fff; }
+        .btn-blue:hover { background: #0369a1; }
+        .btn-red { background: var(--red); color: #fff; }
+        .btn-red:hover { background: #dc2626; }
+        .nav-btns { display: flex; justify-content: space-between; margin-top: 20px; }
+
+        /* ── Error ── */
+        .error-bar { display: none; padding: 10px 14px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 7px; color: var(--red); font-size: 13px; margin-bottom: 14px; align-items: center; gap: 8px; }
+        .error-bar.on { display: flex; }
+
+        /* ── Loading ── */
+        .card-wrap { position: relative; }
+        .overlay { display: none; position: absolute; inset: 0; background: rgba(255,255,255,.88); z-index: 50; border-radius: 10px; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+        .overlay.on { display: flex; }
+        .spinner { width: 40px; height: 40px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin .75s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .overlay-msg { font-size: 13px; color: var(--primary); font-weight: 600; }
+
+        /* ── Result Section ── */
+        .result-section { margin-top: 22px; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .section-label { font-size: 13px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+        .badge-count { background: #e0e7ff; color: var(--primary); padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+        /* ── BI Chart ── */
+        .bi-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+        .bi-title { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+        .bi-chart-wrap { position: relative; height: 240px; }
+
+        /* ── Topic Table ── */
+        .topic-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .topic-table th { background: #f8fafc; color: var(--muted); font-weight: 600; padding: 10px 14px; border-bottom: 2px solid var(--border); text-align: left; font-size: 12px; white-space: nowrap; }
+        .topic-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .topic-table tr:last-child td { border-bottom: none; }
+        .topic-table tr:hover td { background: #f8fafc; }
+        .topic-table tr.row-selected td { background: var(--primary-light); }
+        .rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; background: var(--primary-light); color: var(--primary); }
+        .rank-badge.top1 { background: #fef3c7; color: #92400e; }
+        .rank-badge.top2 { background: #e0f2fe; color: #0369a1; }
+        .rank-badge.top3 { background: #ede9fe; color: #5b21b6; }
+        .bar-mini { height: 6px; border-radius: 3px; background: #e0e7ff; overflow: hidden; min-width: 80px; }
+        .bar-mini-fill { height: 100%; border-radius: 3px; background: var(--primary); transition: width .4s; }
+        .select-btn { padding: 4px 12px; border: 1px solid var(--primary); border-radius: 5px; font-size: 12px; font-weight: 600; color: var(--primary); background: var(--white); cursor: pointer; transition: .15s; }
+        .select-btn:hover, .select-btn.on { background: var(--primary); color: #fff; }
+
+        /* ── Articles Table ── */
+        .articles-panel { margin-top: 16px; border: 1px dashed var(--accent); border-radius: 9px; padding: 18px; background: var(--white); }
+        .articles-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .articles-label { font-size: 13px; font-weight: 700; color: #065f46; display: flex; align-items: center; gap: 6px; }
+        .sort-controls { display: flex; align-items: center; gap: 8px; }
+        .sort-btn { padding: 4px 11px; border: 1px solid var(--border); border-radius: 5px; font-size: 12px; cursor: pointer; background: var(--white); color: var(--muted); transition: .15s; display: inline-flex; align-items: center; gap: 4px; }
+        .sort-btn.asc-on, .sort-btn.desc-on { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .art-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        .art-table th { background: #f1f5f9; color: var(--muted); font-weight: 600; padding: 9px 12px; border-bottom: 2px solid var(--border); text-align: left; font-size: 12px; white-space: nowrap; }
+        .art-table th.sortable { cursor: pointer; user-select: none; }
+        .art-table th.sortable:hover { color: var(--primary); }
+        .art-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+        .art-table tr:last-child td { border-bottom: none; }
+        .art-table tr:hover td { background: #fafafa; }
+        .art-link { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 12px; white-space: nowrap; }
+        .art-link:hover { text-decoration: underline; }
+        .sort-icon { font-size: 10px; }
+
+        /* ── Pagination ── */
+        .pagination { display: flex; align-items: center; gap: 6px; margin-top: 14px; justify-content: center; flex-wrap: wrap; }
+        .pg-btn { padding: 5px 11px; border: 1px solid var(--border); border-radius: 4px; font-size: 12px; cursor: pointer; background: var(--white); transition: .13s; min-width: 32px; text-align: center; }
+        .pg-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .pg-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .pg-btn:disabled { color: #cbd5e1; cursor: not-allowed; }
+        .pg-info { font-size: 11px; color: var(--muted); }
+
+        /* ── Textarea ── */
+        textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; resize: vertical; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div>
+        <div class="logo">🏥 보건복지 분석시스템</div>
+        <div class="status-badge" id="status-badge">⚙️ 서버 연결 확인 중...</div>
+        <ul class="step-list">
+            <li class="step-item active" id="s1" onclick="sidebarNav(1)">1. 주제 발굴 (스크랩)</li>
+            <li class="step-item" id="s2" onclick="sidebarNav(2)">2. 지침 매칭 및 기획서</li>
+            <li class="step-item" id="s3" onclick="sidebarNav(3)">3. 최종 기획서 완성</li>
+        </ul>
+    </div>
+    <div class="sidebar-footer">강과장님 전용 업무시스템 v3.2</div>
+</div>
+
+<div class="main">
+        <div class="page-header">
+            <h1 id="page-title">Phase 1: 분석 주제 발굴</h1>
+            <p id="page-subtitle">보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.2)</p>
+        </div>
+
+    <!-- ═══ PHASE 1 ═══ -->
+    <div id="p1" class="card-wrap">
+        <div id="p1-card" class="card">
+            <div class="card-title">📡 데이터 수집 및 동향 탐색 설정</div>
+
+            <div id="p1-err" class="error-bar"><span>⚠️</span><span id="p1-err-msg"></span></div>
+
+            <!-- Gemini Key (Phase 1 상단 고정) -->
+            <div style="background:#fefce8; border:1px solid #fde68a; border-radius:8px; padding:12px 16px; margin-bottom:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <span style="font-size:12px; font-weight:700; color:#92400e; white-space:nowrap;">🤖 Gemini API Key</span>
+                <input type="password" id="gemini-key" class="inp"
+                    placeholder="AIza... 입력 시 AI가 주제명 의미분석 + 기획서 자동작성"
+                    style="flex:1; min-width:260px; max-width:none;">
+                <button class="btn" style="background:#f59e0b; color:white; font-size:12px; padding:7px 12px; white-space:nowrap;" onclick="toggleKeyVisibility()">👁</button>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank"
+                    style="font-size:11px; color:#1d4ed8; font-weight:600; white-space:nowrap;">무료 발급 →</a>
+            </div>
+
+            <!-- 수집 설정 -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>데이터 수집처</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="source" value="naver" checked onchange="clearResults()"> 네이버·Google 뉴스 (실시간)</label>
+                        <label class="radio-label"><input type="radio" name="source" value="mohw" onchange="clearResults()"> 복지부 공식 보도자료</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>관심 검색어</label>
+                    <input type="text" id="keyword" class="inp" placeholder="비워두면 TOP 5 자동 발굴" oninput="clearResults()">
+                </div>
+                <div class="form-group">
+                    <label>조회 기간</label>
+                    <select id="period" class="inp" onchange="toggleDates()">
+                        <option value="1w">최근 1주일</option>
+                        <option value="1m">최근 1개월</option>
+                        <option value="3m">최근 3개월</option>
+                        <option value="custom" selected>직접 지정</option>
+                    </select>
+                </div>
+                <div class="form-group" id="date-wrap">
+                    <label>기간 직접 지정</label>
+                    <div class="date-row">
+                        <input type="date" id="start-date" class="inp-date" value="2025-01-01" onchange="clearResults()">
+                        <span style="color:var(--muted);">~</span>
+                        <input type="date" id="end-date" class="inp-date" value="2025-04-25" onchange="clearResults()">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="search-btn" onclick="doSearch()">🚀 뉴스 스크랩 및 빈도 분석 실행</button>
+
+            <!-- ── 결과 영역 ── -->
+            <div id="result-area" class="result-section hidden">
+
+                <!-- 키워드 빈도 BI -->
+                <div class="bi-card" id="bi-card">
+                    <div class="bi-title">📊 핵심 키워드 빈도 분석 (수집 기사 전체 제목 기반)</div>
+                    <div class="bi-chart-wrap"><canvas id="bi-chart"></canvas></div>
+                </div>
+
+                <!-- 주제 테이블 -->
+                <div class="card" style="padding:18px 20px;">
+                    <div class="section-header">
+                        <span class="section-label">📋 추천 분석 주제 목록 <span id="total-badge" class="badge-count"></span></span>
+                        <span style="font-size:11px; color:var(--muted);">행을 클릭하면 해당 기사 목록이 표시됩니다</span>
+                    </div>
+                    <table class="topic-table" id="topic-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">순위</th>
+                                <th>분석 주제명</th>
+                                <th style="width:80px; text-align:center;">기사 수</th>
+                                <th style="width:130px;">비율</th>
+                                <th style="width:60px; text-align:center;">선택</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topic-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- 기사 목록 패널 -->
+                <div id="articles-panel" class="articles-panel hidden">
+                    <div class="articles-header">
+                        <div class="articles-label" id="articles-label">🔍 기사 목록</div>
+                        <div class="sort-controls">
+                            <span style="font-size:12px; color:var(--muted);">날짜 정렬:</span>
+                            <button class="sort-btn" id="sort-asc" onclick="sortArticles('asc')">▲ 오름차순</button>
+                            <button class="sort-btn" id="sort-desc" onclick="sortArticles('desc')">▼ 내림차순</button>
+                        </div>
+                    </div>
+                    <table class="art-table">
+                        <thead>
+                            <tr>
+                                <th style="width:14%;">출처</th>
+                                <th>기사 제목</th>
+                                <th class="sortable" id="th-date" style="width:110px;" onclick="toggleDateSort()">
+                                    일자 <span id="sort-icon" class="sort-icon">↕</span>
+                                </th>
+                                <th style="width:110px; text-align:center;">원문</th>
+                            </tr>
+                        </thead>
+                        <tbody id="art-tbody"></tbody>
+                    </table>
+                    <div id="art-pagination" class="pagination hidden"></div>
+                </div>
+
+                <div class="nav-btns">
+                    <div></div>
+                    <button class="btn btn-accent" onclick="goPhase2()">선택 주제로 기획서 작성 ──></button>
+                </div>
+            </div>
+        </div>
+        <div class="overlay" id="p1-overlay">
+            <div class="spinner"></div>
+            <div class="overlay-msg" id="p1-overlay-msg">수집 중...</div>
+        </div>
+    </div>
+
+    <!-- ═══ PHASE 2: 지침 매칭 + AI 기획서 (통합) ═══ -->
+    <div id="p2" class="card hidden">
+        <div class="card-title">📚 복지부 지침서 매칭 &amp; 🤖 AI 기획서 자동 생성</div>
+
+        <!-- 선택 주제 표시 -->
+        <div style="background:var(--primary-light); border-radius:8px; padding:11px 16px; margin-bottom:18px; border-left:4px solid var(--primary); display:flex; align-items:center; gap:10px;">
+            <span style="font-size:11px; color:var(--muted); white-space:nowrap;">선택 주제</span>
+            <span id="p2-topic-display" style="font-size:13px; font-weight:700; color:var(--primary);"></span>
+        </div>
+
+        <!-- ① 지침서 목록 + 매칭 버튼 -->
+        <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+                <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+                    📁 welfare_docs/ 인식된 지침서
+                    <button class="btn" style="background:#64748b; font-size:11px; padding:3px 9px;" onclick="refreshDocList()">🔄</button>
+                </div>
+                <div id="doc-list" style="font-size:12px; color:var(--muted);">로딩 중...</div>
+            </div>
+            <button class="btn btn-primary" id="match-btn" onclick="matchDocs()" style="white-space:nowrap; align-self:flex-end;">
+                🔍 지침서 자동 매칭 실행
+            </button>
+        </div>
+
+        <!-- ② 매칭 결과 -->
+        <div id="p2-match-result" class="hidden">
+            <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                ✅ 매칭 결과
+                <span id="match-count-badge" class="badge-count"></span>
+            </div>
+            <div id="match-docs-container" style="margin-bottom:18px;"></div>
+
+            <!-- ③ AI 기획서 생성 (매칭 직후 바로 표시) -->
+            <div style="border-top:2px solid var(--border); padding-top:18px;">
+                <div class="card-title" style="margin-bottom:14px;">🤖 AI 분석 기획서 자동 생성</div>
+
+                <!-- 생성 요약 -->
+                <div id="p3-summary" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:13px 16px; font-size:12px; color:#374151; line-height:1.9; margin-bottom:14px;"></div>
+
+                <button class="btn btn-primary" id="gen-btn" onclick="generatePlan()" style="font-size:14px; padding:12px 28px;">
+                    ✨ AI 분석 기획서 생성 시작
+                </button>
+
+                <!-- 로딩 -->
+                <div id="p3-loading" class="hidden" style="text-align:center; padding:32px;">
+                    <div class="spinner" style="margin:0 auto 14px;"></div>
+                    <div style="font-size:14px; font-weight:600; color:var(--primary);" id="p3-loading-msg">기획서 작성 중...</div>
+                </div>
+
+                <!-- 생성 완료 -->
+                <div id="p3-result" class="hidden" style="margin-top:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span id="p3-source-badge" style="background:#e0e7ff; color:var(--primary); padding:3px 10px; border-radius:10px; font-size:12px; font-weight:700;"></span>
+                        <button class="btn" style="background:#64748b; font-size:11px; padding:5px 12px;" onclick="regeneratePlan()">🔄 재생성</button>
+                    </div>
+                    <textarea id="p3-plan-text" rows="22" style="font-family:'Malgun Gothic', monospace; font-size:13px;"></textarea>
+                    <div class="nav-btns" style="margin-top:12px;">
+                        <button class="btn btn-gray" onclick="goPhase(1)">◁ 이전</button>
+                        <button class="btn btn-accent" onclick="goPhase3()">최종 기획서 완성 ──></button>
+                    </div>
+                </div>
+
+                <!-- 생성 전 nav -->
+                <div id="p2-pre-gen-nav" class="nav-btns" style="margin-top:12px;">
+                    <button class="btn btn-gray" onclick="goPhase(1)">◁ 이전</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 매칭 전 nav -->
+        <div id="p2-pre-match-nav" class="nav-btns">
+            <button class="btn btn-gray" onclick="goPhase(1)">◁ 이전</button>
+        </div>
+    </div>
+
+    <!-- ═══ PHASE 3: 최종 기획서 ═══ -->
+    <div id="p3" class="card hidden">
+        <div class="card-title">📄 최종 마스터 데이터 분석 기획서</div>
+        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center;">
+            <span style="font-size:12px; color:var(--muted);">편집 후 다운로드:</span>
+            <button class="btn btn-blue" onclick="dlMd()" style="font-size:12px; padding:6px 14px;">📥 .md 다운로드</button>
+            <button class="btn btn-accent" onclick="dlTxt()" style="font-size:12px; padding:6px 14px;">📥 .txt 다운로드</button>
+            <button class="btn btn-accent" onclick="hwpNotice()" style="font-size:12px; padding:6px 14px;">📥 HWP 안내</button>
+        </div>
+        <textarea id="final-text" rows="24" style="font-family:'Malgun Gothic', monospace; font-size:13px;"></textarea>
+        <div style="display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap;">
+            <button class="btn btn-gray" onclick="goPhase(2)">◁ 이전</button>
+            <button class="btn btn-red" onclick="resetAll()">🔄 새 분석 시작</button>
+        </div>
+    </div>
+</div>
+
+<script>
+'use strict';
+const API = 'http://localhost:3000';
+
+// ─── State ───
+let gTopic = '', gTopicKey = '';
+let maxStep = 1;
+let allTopics = [];
+let allArticlesFull = [];
+let curArticles = [];
+let curPage = 1;
+let curSort = 'desc';
+let curTopicIdx = -1;
+let biChart = null;
+const PAGE_SZ = 10;
+
+// RAG state
+let gMatchedDocs = [];
+let gDocChunks = [];
+let gDocNames = [];
+
+// ─── Stop words (빈도 분석 제외) ───
+const STOPWORDS = new Set([
+    '이','가','을','를','은','는','의','에','와','과','도','로','으로','에서','에게','까지',
+    '하다','있다','되다','하는','있는','되는','위한','대한','관한','통한','따른','기반','위해',
+    '및','등','것','더','또','이번','지난','올해','내년','해','년','월','일','오는','현재',
+    '전국','지역','전체','모든','각','이후','이전','다시','새로','처음','최근','가장',
+    '시','도','구','군','읍','면','동','관련','통해','내','중','각','만','만큼','수','때'
+]);
+
+// ─── Utility ───
+function showErr(msg) {
+    document.getElementById('p1-err-msg').textContent = msg;
+    document.getElementById('p1-err').classList.add('on');
+}
+function hideErr() { document.getElementById('p1-err').classList.remove('on'); }
+function setOverlay(on, msg) {
+    document.getElementById('p1-overlay').classList.toggle('on', on);
+    if (msg) document.getElementById('p1-overlay-msg').textContent = msg;
+}
+function clearResults() {
+    document.getElementById('result-area').classList.add('hidden');
+    document.getElementById('articles-panel').classList.add('hidden');
+    hideErr();
+    gTopic = ''; gTopicKey = ''; allTopics = []; allArticlesFull = []; curArticles = [];
+    curTopicIdx = -1;
+}
+function toggleDates() {
+    const v = document.getElementById('period').value;
+    document.getElementById('date-wrap').classList.toggle('hidden', v !== 'custom');
+    if (v !== 'custom') {
+        const today = new Date();
+        const pad = n => String(n).padStart(2,'0');
+        const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+        document.getElementById('end-date').value = fmt(today);
+        const p = new Date();
+        if (v === '1w') p.setDate(today.getDate()-7);
+        else if (v === '1m') p.setMonth(today.getMonth()-1);
+        else if (v === '3m') p.setMonth(today.getMonth()-3);
+        document.getElementById('start-date').value = fmt(p);
+    }
+    clearResults();
+}
+
+// ─── Phase 1: Search ───
+async function doSearch() {
+    const kw = document.getElementById('keyword').value.trim();
+    const src = document.querySelector('input[name="source"]:checked').value;
+    const sd = document.getElementById('start-date').value || '';
+    const ed = document.getElementById('end-date').value || '';
+
+    hideErr();
+    document.getElementById('result-area').classList.add('hidden');
+    document.getElementById('articles-panel').classList.add('hidden');
+
+    const btn = document.getElementById('search-btn');
+    btn.disabled = true;
+    setOverlay(true, src === 'mohw' ? '복지부 보도자료 수집 중...' : kw ? `"${kw}" 뉴스 수집 중...` : 'TOP5 주제 자동 발굴 중...');
+
+    try {
+        const resp = await fetch(`${API}/api/search`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                source: src, keyword: kw, startDate: sd, endDate: ed, page: 1,
+                geminiApiKey: document.getElementById('gemini-key').value.trim()
+            })
+        });
+        if (!resp.ok) { const e = await resp.json().catch(()=>({})); throw new Error(e.error || `서버 오류 (${resp.status})`); }
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.error || '오류');
+        if (!data.topics || data.topics.length === 0) throw new Error('수집된 기사가 없습니다. 검색어나 날짜를 조정해 주세요.');
+
+        allTopics = data.topics;
+        // 전체 기사 flatten (BI용)
+        allArticlesFull = allTopics.reduce((acc, t) => acc.concat(t.articles || []), []);
+
+        document.getElementById('total-badge').textContent = `총 ${data.totalArticles}건`;
+        renderBI(allTopics, data.totalArticles);
+        renderTopicTable(allTopics);
+        document.getElementById('result-area').classList.remove('hidden');
+        document.getElementById('articles-panel').classList.add('hidden');
+
+    } catch(e) {
+        let msg = e.message;
+        if (msg.includes('fetch') || msg.includes('Network')) msg = '서버 연결 실패. node server.js가 실행 중인지 확인하세요.';
+        showErr(msg);
+    } finally {
+        btn.disabled = false;
+        setOverlay(false);
+    }
+}
+
+// ─── BI 차트 ───
+function extractKeywords(articles) {
+    const freq = {};
+    articles.forEach(function(a) {
+        if (!a.title) return;
+        // 한글 단어만 추출 (2글자 이상)
+        const words = a.title.match(/[가-힣]{2,}/g) || [];
+        words.forEach(function(w) {
+            if (STOPWORDS.has(w)) return;
+            freq[w] = (freq[w] || 0) + 1;
+        });
+    });
+    return Object.entries(freq)
+        .filter(([, v]) => v >= 2)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 20);
+}
+
+function renderBI(topics, totalArticles) {
+    // 전체 기사 모아서 키워드 분석
+    const allArts = topics.reduce((acc, t) => acc.concat(t.articles || []), []);
+    const kw = extractKeywords(allArts);
+    if (kw.length === 0) {
+        document.getElementById('bi-card').classList.add('hidden');
+        return;
+    }
+    document.getElementById('bi-card').classList.remove('hidden');
+
+    const labels = kw.map(([w]) => w);
+    const values = kw.map(([, v]) => v);
+
+    // 색상 그라데이션
+    const colors = values.map((v, i) => {
+        const alpha = 0.45 + 0.55 * (i === 0 ? 1 : (values[0] - v) / values[0] * 0.6 > 0 ? 1 - (values[0] - v) / values[0] * 0.6 : 0.45);
+        return `rgba(30, 58, 138, ${alpha.toFixed(2)})`;
+    });
+
+    if (biChart) biChart.destroy();
+    const ctx = document.getElementById('bi-chart').getContext('2d');
+    biChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: '기사 내 등장 횟수',
+                data: values,
+                backgroundColor: colors,
+                borderColor: colors.map(c => c.replace(/[\d.]+\)$/, '1)')),
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => ` ${ctx.parsed.x}회 등장`
+                    }
+                }
+            },
+            scales: {
+                x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } }, title: { display: true, text: '등장 횟수', font: { size: 11 } } },
+                y: { grid: { display: false }, ticks: { font: { size: 12, weight: '600' } } }
+            }
+        }
+    });
+}
+
+// ─── Topic Table ───
+function renderTopicTable(topics) {
+    const tbody = document.getElementById('topic-tbody');
+    tbody.innerHTML = '';
+    const maxCount = Math.max(...topics.map(t => t.totalCount || 0), 1);
+
+    topics.forEach(function(topic, idx) {
+        const tr = document.createElement('tr');
+        const rankClass = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+        const pct = Math.round((topic.totalCount / maxCount) * 100);
+
+        tr.innerHTML = `
+            <td><span class="rank-badge ${rankClass}">${idx+1}</span></td>
+            <td style="font-weight:600; font-size:13px; line-height:1.5;">${topic.title}</td>
+            <td style="text-align:center; font-weight:700; color:var(--primary);">${topic.totalCount}</td>
+            <td>
+                <div class="bar-mini"><div class="bar-mini-fill" style="width:${pct}%"></div></div>
+                <div style="font-size:11px; color:var(--muted); margin-top:2px;">${pct}%</div>
+            </td>
+            <td style="text-align:center;">
+                <button class="select-btn" id="sel-btn-${idx}" onclick="selectTopic(${idx})">선택</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// ─── Select Topic ───
+function selectTopic(idx) {
+    const topic = allTopics[idx];
+    if (!topic) return;
+
+    // 행 하이라이트
+    document.querySelectorAll('#topic-tbody tr').forEach((r, i) => r.classList.toggle('row-selected', i === idx));
+    document.querySelectorAll('.select-btn').forEach((b, i) => b.classList.toggle('on', i === idx));
+
+    gTopic = topic.title;
+    gTopicKey = topic.key;
+    curTopicIdx = idx;
+    curSort = 'desc';
+
+    // 기사 로드
+    loadTopicArticles(idx, 1);
+}
+
+async function loadTopicArticles(idx, page) {
+    const topic = allTopics[idx];
+    const src = document.querySelector('input[name="source"]:checked').value;
+    const kw = document.getElementById('keyword').value.trim();
+    const sd = document.getElementById('start-date').value || '';
+    const ed = document.getElementById('end-date').value || '';
+
+    setOverlay(true, `"${topic.key}" 기사 ${page}페이지 로딩 중...`);
+    try {
+        const resp = await fetch(`${API}/api/topic-articles`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ source: src, keyword: kw, startDate: sd, endDate: ed, topicKey: topic.key, page })
+        });
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.error);
+
+        curArticles = data.articles || [];
+        curPage = page;
+
+        applySort();
+        document.getElementById('articles-label').textContent =
+            `🔍 "${topic.key}" 관련 기사  (총 ${data.totalCount}건, ${data.totalPages}페이지)`;
+        renderArticles(curArticles, data.totalCount, page, data.totalPages, idx);
+        document.getElementById('articles-panel').classList.remove('hidden');
+        document.getElementById('articles-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch(e) {
+        showErr('기사 로딩 실패: ' + e.message);
+    } finally {
+        setOverlay(false);
+    }
+}
+
+// ─── Sort ───
+function applySort() {
+    if (curSort === 'asc') {
+        curArticles = [...curArticles].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    } else if (curSort === 'desc') {
+        curArticles = [...curArticles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+    updateSortUI();
+}
+
+function sortArticles(dir) {
+    curSort = dir;
+    applySort();
+    renderArticles(curArticles, null, curPage, null, curTopicIdx);
+    updateSortUI();
+}
+
+function toggleDateSort() {
+    curSort = curSort === 'asc' ? 'desc' : 'asc';
+    applySort();
+    renderArticles(curArticles, null, curPage, null, curTopicIdx);
+}
+
+function updateSortUI() {
+    document.getElementById('sort-asc').classList.toggle('asc-on', curSort === 'asc');
+    document.getElementById('sort-desc').classList.toggle('desc-on', curSort === 'desc');
+    document.getElementById('sort-icon').textContent = curSort === 'asc' ? '↑' : curSort === 'desc' ? '↓' : '↕';
+}
+
+// ─── Render Articles ───
+function renderArticles(articles, totalCount, page, totalPages, topicIdx) {
+    const tbody = document.getElementById('art-tbody');
+    tbody.innerHTML = '';
+
+    if (!articles || articles.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="4" style="text-align:center; color:#94a3b8; padding:20px;">기사가 없습니다.</td>`;
+        tbody.appendChild(tr);
+    } else {
+        articles.forEach(function(a) {
+            const isMohw = a.org && a.org.includes('복지부');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="font-size:12px; color:var(--muted); white-space:nowrap;">${a.org || '-'}</td>
+                <td style="font-weight:500; line-height:1.5;">${a.title || '-'}</td>
+                <td style="text-align:center; font-size:12px; color:var(--muted); white-space:nowrap;">${a.date || '-'}</td>
+                <td style="text-align:center;">${a.url ? `<a class="art-link" href="${a.url}" target="_blank" rel="noopener">${isMohw ? '복지부 🏥' : '뉴스 🔗'}</a>` : '-'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // 페이지네이션
+    if (totalPages !== null) renderPagination(page, totalPages, topicIdx);
+}
+
+function renderPagination(page, totalPages, topicIdx) {
+    const pag = document.getElementById('art-pagination');
+    pag.innerHTML = '';
+    if (!totalPages || totalPages <= 1) { pag.classList.add('hidden'); return; }
+    pag.classList.remove('hidden');
+
+    const prev = document.createElement('button');
+    prev.className = 'pg-btn'; prev.textContent = '◁'; prev.disabled = page <= 1;
+    prev.onclick = () => loadTopicArticles(topicIdx, page - 1);
+    pag.appendChild(prev);
+
+    const start = Math.max(1, page - 3);
+    const end = Math.min(totalPages, start + 6);
+    if (start > 1) { const s = document.createElement('span'); s.className = 'pg-info'; s.textContent = '1...'; pag.appendChild(s); }
+    for (let p = start; p <= end; p++) {
+        const btn = document.createElement('button');
+        btn.className = 'pg-btn' + (p === page ? ' on' : '');
+        btn.textContent = p;
+        const pp = p;
+        btn.onclick = () => loadTopicArticles(topicIdx, pp);
+        pag.appendChild(btn);
+    }
+    if (end < totalPages) { const s = document.createElement('span'); s.className = 'pg-info'; s.textContent = `...${totalPages}`; pag.appendChild(s); }
+
+    const next = document.createElement('button');
+    next.className = 'pg-btn'; next.textContent = '▷'; next.disabled = page >= totalPages;
+    next.onclick = () => loadTopicArticles(topicIdx, page + 1);
+    pag.appendChild(next);
+
+    const info = document.createElement('span');
+    info.className = 'pg-info';
+    info.textContent = `${page} / ${totalPages}`;
+    pag.appendChild(info);
+}
+
+// ─── Phase 2: 지침서 매칭 + AI 기획서 (통합) ───
+
+function toggleKeyVisibility() {
+    const inp = document.getElementById('gemini-key');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+async function refreshDocList() {
+    const el = document.getElementById('doc-list');
+    el.textContent = '로딩 중...';
+    try {
+        const r = await fetch(`${API}/api/docs`);
+        const d = await r.json();
+        if (d.files && d.files.length > 0) {
+            el.innerHTML = d.files.map(function(f) {
+                return `<span style="display:inline-block; background:#e0e7ff; color:var(--primary); padding:3px 10px; border-radius:12px; font-size:12px; margin:2px 3px;">📄 ${f}</span>`;
+            }).join('');
+        } else {
+            el.innerHTML = '<span style="color:#ef4444;">⚠️ welfare_docs/ 폴더에 파일이 없습니다.</span>';
+        }
+    } catch(e) {
+        el.innerHTML = '<span style="color:#ef4444;">서버 연결 필요</span>';
+    }
+}
+
+async function matchDocs() {
+    if (!gTopic) { alert('분석 주제를 먼저 선택해 주세요.'); return; }
+
+    const btn = document.getElementById('match-btn');
+    btn.disabled = true;
+    btn.textContent = '🔍 매칭 중...';
+    document.getElementById('p2-match-result').classList.add('hidden');
+
+    // articleTitles: curArticles가 있으면 사용, 없으면 빈 배열 (쿼리텀은 topicTitle/Key로 보강됨)
+    const articleTitles = curArticles.map(function(a) { return a.title; });
+
+    try {
+        const resp = await fetch(`${API}/api/match-docs`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                topicTitle: gTopic,
+                topicKey: gTopicKey,
+                articleTitles: articleTitles
+            })
+        });
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.error);
+
+        gMatchedDocs = data.matches || [];
+        gDocChunks = gMatchedDocs.flatMap(function(m) { return m.topChunks || []; });
+        gDocNames = gMatchedDocs.map(function(m) { return m.filename; });
+
+        renderMatchResult(data.matches, data.queryTerms || []);
+
+        // 생성 요약 업데이트
+        updateGenSummary();
+
+        // 매칭 전 nav 숨기고 결과 표시
+        document.getElementById('p2-pre-match-nav').classList.add('hidden');
+        document.getElementById('p2-match-result').classList.remove('hidden');
+        document.getElementById('p3-result').classList.add('hidden');
+        document.getElementById('p3-loading').classList.add('hidden');
+        document.getElementById('p2-pre-gen-nav').classList.remove('hidden');
+
+    } catch(e) {
+        alert('매칭 실패: ' + e.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 지침서 자동 매칭 실행';
+    }
+}
+
+function updateGenSummary() {
+    const summaryEl = document.getElementById('p3-summary');
+    const geminiKey = document.getElementById('gemini-key').value.trim();
+    summaryEl.innerHTML = `
+        <div>🎯 <b>분석 주제:</b> ${gTopic}</div>
+        <div>📰 <b>수집 기사:</b> ${curArticles.length}건</div>
+        <div>📄 <b>매칭 지침서:</b> ${gDocNames.length > 0 ? gDocNames.join(', ') : '없음 (템플릿 모드)'}</div>
+        <div>📝 <b>추출 규정 청크:</b> ${gDocChunks.length}개</div>
+        <div>🤖 <b>생성 방식:</b> ${geminiKey ? 'Gemini 1.5 Flash (AI 자동 작성)' : '템플릿 기반 (API Key 미입력)'}</div>
+    `;
+}
+
+function renderMatchResult(matches, queryTerms) {
+    const container = document.getElementById('match-docs-container');
+    container.innerHTML = '';
+
+    document.getElementById('match-count-badge').textContent =
+        matches.length > 0 ? `${matches.length}개 파일 매칭` : '매칭 없음';
+
+    if (matches.length === 0) {
+        container.innerHTML = '<div style="color:#94a3b8; font-size:13px; padding:12px; background:#f8fafc; border-radius:7px;">welfare_docs/ 에 관련 파일이 없습니다. 파일을 추가하고 새로고침하세요.</div>';
+        return;
+    }
+
+    function highlight(text, terms) {
+        let result = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        terms.slice(0, 8).forEach(function(t) {
+            const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+            result = result.replace(re, '<mark style="background:#fef08a; padding:0 2px; border-radius:2px;">$&</mark>');
+        });
+        return result;
+    }
+
+    matches.forEach(function(m) {
+        const div = document.createElement('div');
+        div.style.cssText = 'border:1px solid var(--border); border-radius:9px; margin-bottom:12px; overflow:hidden;';
+
+        const header = document.createElement('div');
+        header.style.cssText = 'background:#f1f5f9; padding:9px 14px; display:flex; align-items:center; justify-content:space-between;';
+        header.innerHTML = `
+            <span style="font-weight:700; font-size:13px; color:var(--primary);">📄 ${m.filename}</span>
+            <span style="background:#dbeafe; color:var(--primary); padding:2px 9px; border-radius:10px; font-size:11px; font-weight:700;">관련도 ${m.fileScore}점 · 청크 ${(m.topChunks||[]).length}개</span>
+        `;
+        div.appendChild(header);
+
+        (m.topChunks || []).forEach(function(chunk, ci) {
+            const chunkDiv = document.createElement('div');
+            chunkDiv.style.cssText = 'padding:9px 14px; border-top:1px solid #f1f5f9; font-size:12px; line-height:1.7; color:#374151;';
+            const label = document.createElement('div');
+            label.style.cssText = 'font-size:11px; font-weight:600; color:var(--accent); margin-bottom:3px;';
+            label.textContent = `관련 규정 #${ci+1}`;
+            chunkDiv.appendChild(label);
+            const pre = document.createElement('div');
+            pre.style.cssText = 'white-space:pre-wrap; word-break:break-all;';
+            pre.innerHTML = highlight(chunk.substring(0, 400) + (chunk.length > 400 ? '...' : ''), queryTerms);
+            chunkDiv.appendChild(pre);
+            div.appendChild(chunkDiv);
+        });
+
+        container.appendChild(div);
+    });
+}
+
+// ─── AI 기획서 생성 (Phase 2 내 통합) ───
+
+async function generatePlan() {
+    const geminiKey = document.getElementById('gemini-key').value.trim();
+    const articleTitles = curArticles.map(function(a) { return a.title; });
+    const startDate = document.getElementById('start-date').value || '';
+    const endDate = document.getElementById('end-date').value || '';
+
+    document.getElementById('p2-pre-gen-nav').classList.add('hidden');
+    document.getElementById('p3-result').classList.add('hidden');
+    document.getElementById('p3-loading').classList.remove('hidden');
+    document.getElementById('p3-loading-msg').textContent = geminiKey
+        ? 'Gemini AI가 기획서를 작성 중입니다... (최대 30초)'
+        : '템플릿 기반으로 기획서를 구성 중입니다...';
+
+    try {
+        const resp = await fetch(`${API}/api/generate-plan`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                topicTitle: gTopic,
+                topicKey: gTopicKey,
+                articleTitles: articleTitles,
+                docChunks: gDocChunks,
+                docNames: gDocNames,
+                geminiApiKey: geminiKey,
+                startDate: startDate,
+                endDate: endDate
+            })
+        });
+
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.error);
+
+        document.getElementById('p3-plan-text').value = data.plan;
+        document.getElementById('p3-source-badge').textContent =
+            data.source === 'gemini-1.5-flash' ? '✨ Gemini AI 생성' : '📋 템플릿 생성';
+        document.getElementById('p3-result').classList.remove('hidden');
+
+        // 생성 완료 후 pre-gen nav 숨김
+        document.getElementById('p2-pre-gen-nav').classList.add('hidden');
+
+    } catch(e) {
+        alert('기획서 생성 실패: ' + e.message);
+        document.getElementById('p2-pre-gen-nav').classList.remove('hidden');
+    } finally {
+        document.getElementById('p3-loading').classList.add('hidden');
+    }
+}
+
+async function regeneratePlan() {
+    document.getElementById('p3-result').classList.add('hidden');
+    document.getElementById('p2-pre-gen-nav').classList.remove('hidden');
+    updateGenSummary();
+}
+
+// ─── Phase Nav ───
+
+function goPhase2() {
+    if (!gTopic) { alert('강과장님, 분석 주제를 선택해 주세요!'); return; }
+    switchPhase(2);
+    document.getElementById('p2-topic-display').textContent = gTopic;
+    document.getElementById('p2-match-result').classList.add('hidden');
+    document.getElementById('p2-pre-match-nav').classList.remove('hidden');
+    document.getElementById('p3-result').classList.add('hidden');
+    document.getElementById('p3-loading').classList.add('hidden');
+    refreshDocList();
+}
+
+function goPhase3() {
+    switchPhase(3);
+    document.getElementById('final-text').value = document.getElementById('p3-plan-text').value;
+}
+
+function goPhase(n) {
+    if (n === 3) { goPhase3(); return; }
+    switchPhase(n);
+    if (n === 2) {
+        document.getElementById('p2-topic-display').textContent = gTopic;
+        refreshDocList();
+    }
+}
+
+function switchPhase(step) {
+    if (step > maxStep) maxStep = step;
+    ['p1-card', 'p2', 'p3'].forEach(function(id) {
+        document.getElementById(id).classList.add('hidden');
+    });
+    const map = { 1: 'p1-card', 2: 'p2', 3: 'p3' };
+    document.getElementById(map[step]).classList.remove('hidden');
+    document.querySelectorAll('.step-item').forEach(function(el, i) {
+        el.classList.toggle('active', i === step - 1);
+    });
+    const titles = ['', 'Phase 1: 분석 주제 발굴', 'Phase 2: 지침 매칭 & AI 기획서', 'Phase 3: 최종 기획서'];
+    document.getElementById('page-title').textContent = titles[step];
+}
+
+function sidebarNav(t) {
+    if (t > maxStep) { alert('이전 단계를 먼저 완료해 주세요.'); return; }
+    if (t === 2 && !gTopic) { alert('Phase 1에서 분석 주제를 먼저 선택해 주세요.'); return; }
+    if (t === 2) { goPhase2(); return; }
+    if (t === 3) { goPhase3(); return; }
+    switchPhase(t);
+}
+
+function resetAll() {
+    gTopic = ''; gTopicKey = ''; maxStep = 1;
+    allTopics = []; allArticlesFull = []; curArticles = []; curTopicIdx = -1;
+    gMatchedDocs = []; gDocChunks = []; gDocNames = [];
+    document.getElementById('keyword').value = '';
+    document.getElementById('result-area').classList.add('hidden');
+    document.getElementById('articles-panel').classList.add('hidden');
+    document.getElementById('p2-match-result').classList.add('hidden');
+    document.getElementById('p3-result').classList.add('hidden');
+    document.getElementById('p3-loading').classList.add('hidden');
+    hideErr();
+    if (biChart) { biChart.destroy(); biChart = null; }
+    switchPhase(1);
+}
+
+function dlMd() {
+    const txt = document.getElementById('final-text').value;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/markdown;charset=utf-8;' }));
+    a.download = `[최종_분석기획서]_${gTopic.replace(/ /g,'_').substring(0,50)}.md`;
+    a.click();
+}
+function dlTxt() {
+    const txt = document.getElementById('final-text').value;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8;' }));
+    a.download = `[최종_분석기획서]_${gTopic.replace(/ /g,'_').substring(0,50)}.txt`;
+    a.click();
+}
+function hwpNotice() { alert('완성된 마크다운(.md) 텍스트를 복사하여 한글(HWP)에 붙여넣으시면 본문 개요 서식이 깨짐 없이 매핑됩니다.'); }
+
+// ─── Init ───
+window.addEventListener('DOMContentLoaded', function() {
+    toggleDates();
+    fetch(`${API}/api/health`)
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+            const b = document.getElementById('status-badge');
+            if (d.status === 'ok') {
+                b.textContent = '✅ 서버 연결됨 v3.2';
+                b.style.cssText = 'background:#ecfdf5; color:#065f46;';
+            }
+        })
+        .catch(function() {
+            const b = document.getElementById('status-badge');
+            b.textContent = '⚠️ 서버 미연결';
+            b.style.cssText = 'background:#fef2f2; color:#b91c1c;';
+        });
+});
+</script>
+</body>
+</html>

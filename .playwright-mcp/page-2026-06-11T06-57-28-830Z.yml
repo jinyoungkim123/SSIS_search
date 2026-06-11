@@ -1,0 +1,204 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.1
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 주제 채택 및 초안
+        - listitem [ref=e9] [cursor=pointer]: 3. 복지부 지침 매칭
+        - listitem [ref=e10] [cursor=pointer]: 4. 기획서 고도화 완료
+    - generic [ref=e11]: 강과장님 전용 업무시스템 v3.1
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e14]'
+      - paragraph [ref=e15]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.1)
+    - generic [ref=e17]:
+      - generic [ref=e18]: 📡 데이터 수집 및 동향 탐색 설정
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: 데이터 수집처
+          - generic [ref=e22]:
+            - generic [ref=e23] [cursor=pointer]:
+              - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e24]
+              - text: 네이버·Google 뉴스 (실시간)
+            - generic [ref=e25] [cursor=pointer]:
+              - radio "복지부 공식 보도자료" [ref=e26]
+              - text: 복지부 공식 보도자료
+        - generic [ref=e27]:
+          - generic [ref=e28]: 관심 검색어
+          - textbox "비워두면 TOP 5 자동 발굴" [ref=e29]: 기초연금
+        - generic [ref=e30]:
+          - generic [ref=e31]: 조회 기간
+          - combobox [ref=e32]:
+            - option "최근 1주일"
+            - option "최근 1개월"
+            - option "최근 3개월"
+            - option "직접 지정" [selected]
+        - generic [ref=e33]:
+          - generic [ref=e34]: 기간 직접 지정
+          - generic [ref=e35]:
+            - textbox [ref=e36]: 2025-01-01
+            - generic [ref=e37]: ~
+            - textbox [ref=e38]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석 실행" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - generic [ref=e42]: 📊 핵심 키워드 빈도 분석 (수집 기사 전체 제목 기반)
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - text: 📋 추천 분석 주제 목록
+              - generic [ref=e48]: 총 100건
+            - generic [ref=e49]: 행을 클릭하면 해당 기사 목록이 표시됩니다
+          - table [ref=e50]:
+            - rowgroup [ref=e51]:
+              - row "순위 분석 주제명 기사 수 비율 선택" [ref=e52]:
+                - columnheader "순위" [ref=e53]
+                - columnheader "분석 주제명" [ref=e54]
+                - columnheader "기사 수" [ref=e55]
+                - columnheader "비율" [ref=e56]
+                - columnheader "선택" [ref=e57]
+            - rowgroup [ref=e58]:
+              - row "1 [2025년 집중분석] '기초연금' × '노인' 연계 위기가구 발굴 모형 30 100% 선택" [ref=e59]:
+                - cell "1" [ref=e60]:
+                  - generic [ref=e61]: "1"
+                - cell "[2025년 집중분석] '기초연금' × '노인' 연계 위기가구 발굴 모형" [ref=e62]
+                - cell "30" [ref=e63]
+                - cell "100%" [ref=e64]:
+                  - generic [ref=e67]: 100%
+                - cell "선택" [ref=e68]:
+                  - button "선택" [active] [ref=e69] [cursor=pointer]
+              - row "2 '기초연금' 분야 '소득' 현황 데이터 기반 사각지대 추정 25 83% 선택" [ref=e70]:
+                - cell "2" [ref=e71]:
+                  - generic [ref=e72]: "2"
+                - cell "'기초연금' 분야 '소득' 현황 데이터 기반 사각지대 추정" [ref=e73]
+                - cell "25" [ref=e74]
+                - cell "83%" [ref=e75]:
+                  - generic [ref=e78]: 83%
+                - cell "선택" [ref=e79]:
+                  - button "선택" [ref=e80] [cursor=pointer]
+              - row "3 '국민연금' 변수 중심 '기초연금' 수혜 격차 및 효과성 검증 14 47% 선택" [ref=e81]:
+                - cell "3" [ref=e82]:
+                  - generic [ref=e83]: "3"
+                - cell "'국민연금' 변수 중심 '기초연금' 수혜 격차 및 효과성 검증" [ref=e84]
+                - cell "14" [ref=e85]
+                - cell "47%" [ref=e86]:
+                  - generic [ref=e89]: 47%
+                - cell "선택" [ref=e90]:
+                  - button "선택" [ref=e91] [cursor=pointer]
+              - row "4 2025년 '기초연금' × '기준' 제도 연계 취약가구 분류 모형 14 47% 선택" [ref=e92]:
+                - cell "4" [ref=e93]:
+                  - generic [ref=e94]: "4"
+                - cell "2025년 '기초연금' × '기준' 제도 연계 취약가구 분류 모형" [ref=e95]
+                - cell "14" [ref=e96]
+                - cell "47%" [ref=e97]:
+                  - generic [ref=e100]: 47%
+                - cell "선택" [ref=e101]:
+                  - button "선택" [ref=e102] [cursor=pointer]
+              - row "5 행복이음 원천 데이터 기반 '기초연금' 내 '인상' 리스크 정량 평가 12 40% 선택" [ref=e103]:
+                - cell "5" [ref=e104]:
+                  - generic [ref=e105]: "5"
+                - cell "행복이음 원천 데이터 기반 '기초연금' 내 '인상' 리스크 정량 평가" [ref=e106]
+                - cell "12" [ref=e107]
+                - cell "40%" [ref=e108]:
+                  - generic [ref=e111]: 40%
+                - cell "선택" [ref=e112]:
+                  - button "선택" [ref=e113] [cursor=pointer]
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - generic [ref=e118]: 🔍 "노인" 관련 기사 (총 100건, 10페이지)
+            - generic [ref=e119]:
+              - generic [ref=e120]: "날짜 정렬:"
+              - button "▲ 오름차순" [ref=e121] [cursor=pointer]
+              - button "▼ 내림차순" [ref=e122] [cursor=pointer]
+          - table [ref=e123]:
+            - rowgroup [ref=e124]:
+              - row "출처 기사 제목 일자 ↓ 원문" [ref=e125]:
+                - columnheader "출처" [ref=e126]
+                - columnheader "기사 제목" [ref=e127]
+                - columnheader "일자 ↓" [ref=e128] [cursor=pointer]
+                - columnheader "원문" [ref=e129]
+            - rowgroup [ref=e130]:
+              - row "대한민국 정책브리핑 AI 전화 활용해 독거노인·중장년 1인 가구 등 위기가구 살핀다 2025-04-24 뉴스 🔗" [ref=e131]:
+                - cell "대한민국 정책브리핑" [ref=e132]
+                - cell "AI 전화 활용해 독거노인·중장년 1인 가구 등 위기가구 살핀다" [ref=e133]
+                - cell "2025-04-24" [ref=e134]
+                - cell "뉴스 🔗" [ref=e135]:
+                  - link "뉴스 🔗" [ref=e136] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMibEFVX3lxTE5kYmdJWUpmeVlkdjdaRW9ubVVYTE9pV01YcWJ1aW5SbE1lMDg0d2VRWVRDSEZ1b1dKSTJZRlBVTEZXUlVFck15S0FlRHI2bE5sZVlBSzltdzBLRFhRaE9aR1Z3V2JxQVpTNzRTdw?oc=5
+              - row "연합뉴스 \"노인연령 기준 상향? 빈곤·불평등 개선 없다면 복지사각 심화\" 2025-04-23 뉴스 🔗" [ref=e137]:
+                - cell "연합뉴스" [ref=e138]
+                - cell "\"노인연령 기준 상향? 빈곤·불평등 개선 없다면 복지사각 심화\"" [ref=e139]
+                - cell "2025-04-23" [ref=e140]
+                - cell "뉴스 🔗" [ref=e141]:
+                  - link "뉴스 🔗" [ref=e142] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Cd0Mzazd2SUhKd2NwN1FQcW5qODBoYVRHU0duWmM1MlNiMXVUT2VUZEZQZmVhMzNPU1RZWHpJbzJJNlRNVHRIMFVNZ0ZpWU92RnV2YlpMb3JZSXPSAWBBVV95cUxPdU9iTW1ZZUFWMXpjYW1SR2ZkNjhhVHdWSDZ2WFJFQ1dNUURqRGJ5NXczMFR6MzRYZGVhNExDVUIyNkFuUS1vQWZxOGE2cXBJZVRLaDhMaFh1QUVzM19wZzY?oc=5
+              - row "연합뉴스TV [프리즘] 정부, 올해 노인 연령 상향 추진…현실 반영할까 2025-04-20 뉴스 🔗" [ref=e143]:
+                - cell "연합뉴스TV" [ref=e144]
+                - cell "[프리즘] 정부, 올해 노인 연령 상향 추진…현실 반영할까" [ref=e145]
+                - cell "2025-04-20" [ref=e146]
+                - cell "뉴스 🔗" [ref=e147]:
+                  - link "뉴스 🔗" [ref=e148] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tTE1haWhaSnM1R2twWUdwNEF6bHlwcnBvOWRBNHB0RU1NR1JyLXNJR0pBbWxzYk1waFJ6UktZTDd4MmJJUDRSS3BEVlowcW8tU25ldUJ3ZUszWFJfN0NFM0hUbHFsUEk?oc=5
+              - row "중부일보 고령화로 늘어나는 노인 우울증… \"주변인들의 도움 있어야\" 2025-04-15 뉴스 🔗" [ref=e149]:
+                - cell "중부일보" [ref=e150]
+                - cell "고령화로 늘어나는 노인 우울증… \"주변인들의 도움 있어야\"" [ref=e151]
+                - cell "2025-04-15" [ref=e152]
+                - cell "뉴스 🔗" [ref=e153]:
+                  - link "뉴스 🔗" [ref=e154] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMib0FVX3lxTE1takJqb2lHSklHYUg2Q2xpUGZteE9KX0pCMWt2NWFxQWs0REdYUmU1SjhnUnJZSk55MlI1X29fSHkxd3U0bi02N18xWWVqeVNKU2pwbjAzVFJMVnEwT2oxRmNFSFY3Yko5M3RCVE1BSQ?oc=5
+              - row "내 손안에 서울 \"80세 일상을 체험해 보니 엄마 생각 절로 나요\" 노인생애체험센터 2025-04-11 뉴스 🔗" [ref=e155]:
+                - cell "내 손안에 서울" [ref=e156]
+                - cell "\"80세 일상을 체험해 보니 엄마 생각 절로 나요\" 노인생애체험센터" [ref=e157]
+                - cell "2025-04-11" [ref=e158]
+                - cell "뉴스 🔗" [ref=e159]:
+                  - link "뉴스 🔗" [ref=e160] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiWEFVX3lxTE1KOW44bDRHdFQxRndqWVZHVGotSnIzeVRKb2xoT0ltYVV5cnBWYzl2TmdtdVYyVmEwT0lhTk5PY1JmS0xteU1vdUhFaTJrUHdMM2ZGTjBQXzY?oc=5
+              - row "이투데이 일본, 이달부터 ‘노인 완전 고용’ 시작 2025-04-02 뉴스 🔗" [ref=e161]:
+                - cell "이투데이" [ref=e162]
+                - cell "일본, 이달부터 ‘노인 완전 고용’ 시작" [ref=e163]
+                - cell "2025-04-02" [ref=e164]
+                - cell "뉴스 🔗" [ref=e165]:
+                  - link "뉴스 🔗" [ref=e166] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sb1NBOVJkVnk1dWxGY0dpYTZ1MFVWTW1YeVJtb2xqaXJpczJsOXBDcGVva2NsN3ZaUUh0ajJKakw5aEtYTkFEaU50VXJoWUk3SUNKbTNJS040Zw?oc=5
+              - row "경향신문 [단독] ‘21년째 비정규직’ 노인 일자리사업 담당자를 아시나요···노조 첫 출범 2025-03-31 뉴스 🔗" [ref=e167]:
+                - cell "경향신문" [ref=e168]
+                - cell "[단독] ‘21년째 비정규직’ 노인 일자리사업 담당자를 아시나요···노조 첫 출범" [ref=e169]
+                - cell "2025-03-31" [ref=e170]
+                - cell "뉴스 🔗" [ref=e171]:
+                  - link "뉴스 🔗" [ref=e172] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiWkFVX3lxTE9famt3V2dvTWE5Sk5NbjZPOFBxWnB3QzhiRmVEaTFFUFRNTlB6QXVoeWJfQi15bDVDVUV0VWJDVGM1dXE1bF9QUHE3eDFYZTJXQTZ3OGFpUnVoUdIBX0FVX3lxTE5PSWV1a2lVUm1xdWNNYzFfU0tqcXF0VXpIbjFTd3djeFMtZ1lRQ2hfcVhmcUNwWTBwNGFrYldkdDgwSTloOUUwellrajByczZ0SnZOTG9VOHl2OUMwX3I4?oc=5
+              - row "오마이뉴스 노인일자리에 배제되는 노인들 2025-03-31 뉴스 🔗" [ref=e173]:
+                - cell "오마이뉴스" [ref=e174]
+                - cell "노인일자리에 배제되는 노인들" [ref=e175]
+                - cell "2025-03-31" [ref=e176]
+                - cell "뉴스 🔗" [ref=e177]:
+                  - link "뉴스 🔗" [ref=e178] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMid0FVX3lxTE9sVlV4VUFEcDVfeGlON2pURDFmRUxDajhQdnZUc293MzlNXzFVVmMycU54Ym9vUnBRaElFUzlKSnBpaEJtLUNPbkFwREJReE5lX2VqcG5Na002LVljT2RVMU9xeS1TU2plaDZaSXdBbmI5T0w2WUd3?oc=5
+              - row "복지타임즈 2025년 노인일자리, 새로운 바람이 필요하다 2025-03-28 뉴스 🔗" [ref=e179]:
+                - cell "복지타임즈" [ref=e180]
+                - cell "2025년 노인일자리, 새로운 바람이 필요하다" [ref=e181]
+                - cell "2025-03-28" [ref=e182]
+                - cell "뉴스 🔗" [ref=e183]:
+                  - link "뉴스 🔗" [ref=e184] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMibEFVX3lxTE5GakdlWkJyVzdVRWRNMzhIVHRLc1JfbWI4ZzJYblhCTWVPcjFOb05GLXFRSjlZMXNlV3ZNbU5OVDVPbmdGZXpWY0h4UXIxWUp0bEExUkZXSnJ5T2JnWVczZ3pyZFJpRkVoOG9Bbg?oc=5
+              - row "동아사이언스 \"노인 67%, '친근한 장소'에서 죽음 맞고 싶다\" 2025-02-17 뉴스 🔗" [ref=e185]:
+                - cell "동아사이언스" [ref=e186]
+                - cell "\"노인 67%, '친근한 장소'에서 죽음 맞고 싶다\"" [ref=e187]
+                - cell "2025-02-17" [ref=e188]
+                - cell "뉴스 🔗" [ref=e189]:
+                  - link "뉴스 🔗" [ref=e190] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIUDNlM1ZBQUNFSVJnVE10dkNkQmpJX0NFNl9YQll6V1VjUWQ3WlpmU1Jxd1g0MXZPWDdTWVp4RkVIN09OTy1DOUxlbW1zX2cwZW5weg?oc=5
+          - generic [ref=e191]:
+            - button "◁" [disabled] [ref=e192]
+            - button "1" [ref=e193] [cursor=pointer]
+            - button "2" [ref=e194] [cursor=pointer]
+            - button "3" [ref=e195] [cursor=pointer]
+            - button "4" [ref=e196] [cursor=pointer]
+            - button "5" [ref=e197] [cursor=pointer]
+            - button "6" [ref=e198] [cursor=pointer]
+            - button "7" [ref=e199] [cursor=pointer]
+            - generic [ref=e200]: ...10
+            - button "▷" [ref=e201] [cursor=pointer]
+            - generic [ref=e202]: 1 / 10
+        - button "선택 주제로 초안 작성 ──>" [ref=e115] [cursor=pointer]

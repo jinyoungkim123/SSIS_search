@@ -1,0 +1,62 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.0
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 주제 채택 및 초안
+        - listitem [ref=e9] [cursor=pointer]: 3. 복지부 지침 매칭
+        - listitem [ref=e10] [cursor=pointer]: 4. 기획서 고도화 완료
+    - generic [ref=e11]: 강과장님 전용 업무시스템 v3.0
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e14]'
+      - paragraph [ref=e15]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.0)
+    - generic [ref=e17]:
+      - heading "데이터 수집 및 동향 탐색 설정" [level=3] [ref=e18]
+      - generic [ref=e19]:
+        - generic [ref=e20]: 데이터 수집처 선택
+        - generic [ref=e21]:
+          - generic [ref=e22] [cursor=pointer]:
+            - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e23]
+            - text: 네이버·Google 뉴스 (실시간)
+          - generic [ref=e24] [cursor=pointer]:
+            - radio "복지부 공식 보도자료" [ref=e25]
+            - text: 복지부 공식 보도자료
+      - generic [ref=e26]:
+        - generic [ref=e27]: 관심 검색어 입력
+        - textbox "빈칸인 경우 보건복지 종합 TOP 5 자동 발굴" [ref=e28]
+      - generic [ref=e29]:
+        - generic [ref=e30]: 조회 기간 설정
+        - combobox [ref=e31]:
+          - option "최근 1개월"
+          - option "최근 1주일"
+          - option "최근 3개월"
+          - option "특정 기간 직접 설정" [selected]
+      - generic [ref=e32]:
+        - generic [ref=e33]: 특정 기간 지정
+        - generic [ref=e34]:
+          - textbox [ref=e35]: 2025-01-01
+          - generic [ref=e36]: ~
+          - textbox [ref=e37]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석" [ref=e38] [cursor=pointer]
+      - generic [ref=e39]:
+        - heading "📋 한국사회보장정보원 시스템 데이터 매칭성 기준 추천 주제 (총 334건 수집)" [level=4] [ref=e40]
+        - generic [ref=e41]:
+          - generic [ref=e42] [cursor=pointer]:
+            - generic [ref=e43]: "[2025년 종합 과제] 고독사 예방 및 위기가구 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e44]: 관련 기사 99건
+          - generic [ref=e45] [cursor=pointer]:
+            - generic [ref=e46]: "[2025년 종합 과제] 기초연금 및 노인 소득보장 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e47]: 관련 기사 95건
+          - generic [ref=e48] [cursor=pointer]:
+            - generic [ref=e49]: "[2025년 종합 과제] 생계급여 및 기초생활보장 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e50]: 관련 기사 38건
+          - generic [ref=e51] [cursor=pointer]:
+            - generic [ref=e52]: "[2025년 종합 과제] 아동·청소년 복지 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e53]: 관련 기사 32건
+          - generic [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]: "[2025년 종합 과제] 의료급여 및 부양의무자 분석 - 사각지대 발굴 및 수혜 효과성 검증"
+            - generic [ref=e56]: 관련 기사 23건
+        - button "선택 주제로 초안 작성 ──>" [ref=e58] [cursor=pointer]

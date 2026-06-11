@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.2
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 지침 매칭 및 기획서
+        - listitem [ref=e9] [cursor=pointer]: 3. 최종 기획서 완성
+    - generic [ref=e10]: 강과장님 전용 업무시스템 v3.2
+  - generic [ref=e11]:
+    - generic [ref=e12]:
+      - 'heading "Phase 2: 지침 매칭 & AI 기획서" [level=1] [ref=e207]'
+      - paragraph [ref=e14]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.2)
+    - generic [ref=e208]:
+      - generic [ref=e209]: 📚 복지부 지침서 매칭 & 🤖 AI 기획서 자동 생성
+      - generic [ref=e210]:
+        - generic [ref=e211]: 선택 주제
+        - generic [ref=e212]: 기초연금 소득인정액 기준(228만원) — 노인 관련 취약가구 수혜 실태 분석
+      - generic [ref=e213]:
+        - generic [ref=e214]:
+          - generic [ref=e215]:
+            - text: 📁 welfare_docs/ 인식된 지침서
+            - button "🔄" [ref=e216] [cursor=pointer]
+          - generic [ref=e217]:
+            - generic [ref=e218]: 📄 2026_노인보건복지사업안내(1권).txt
+            - generic [ref=e219]: 📄 고독사예방관리지침_2025.txt
+            - generic [ref=e220]: 📄 국민기초생활보장사업안내_2025.txt
+            - generic [ref=e221]: 📄 기초연금사업안내_2025.txt
+        - button "🔍 지침서 자동 매칭 실행" [ref=e222] [cursor=pointer]
+      - button "◁ 이전" [ref=e224] [cursor=pointer]

@@ -1,0 +1,49 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.2
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 지침 매칭 및 기획서
+        - listitem [ref=e9] [cursor=pointer]: 3. 최종 기획서 완성
+    - generic [ref=e10]: 강과장님 전용 업무시스템 v3.2
+  - generic [ref=e11]:
+    - generic [ref=e12]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e13]'
+      - paragraph [ref=e14]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.2)
+    - generic [ref=e16]:
+      - generic [ref=e17]: 📡 데이터 수집 및 동향 탐색 설정
+      - generic [ref=e18]:
+        - generic [ref=e19]: 🤖 Gemini API Key
+        - textbox "AIza... 입력 시 AI가 주제명 의미분석 + 기획서 자동작성" [ref=e20]
+        - button "👁" [ref=e21] [cursor=pointer]
+        - link "무료 발급 →" [ref=e22] [cursor=pointer]:
+          - /url: https://aistudio.google.com/app/apikey
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - generic [ref=e25]: 데이터 수집처
+          - generic [ref=e26]:
+            - generic [ref=e27] [cursor=pointer]:
+              - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e28]
+              - text: 네이버·Google 뉴스 (실시간)
+            - generic [ref=e29] [cursor=pointer]:
+              - radio "복지부 공식 보도자료" [ref=e30]
+              - text: 복지부 공식 보도자료
+        - generic [ref=e31]:
+          - generic [ref=e32]: 관심 검색어
+          - textbox "비워두면 TOP 5 자동 발굴" [ref=e33]
+        - generic [ref=e34]:
+          - generic [ref=e35]: 조회 기간
+          - combobox [ref=e36]:
+            - option "최근 1주일"
+            - option "최근 1개월"
+            - option "최근 3개월"
+            - option "직접 지정" [selected]
+        - generic [ref=e37]:
+          - generic [ref=e38]: 기간 직접 지정
+          - generic [ref=e39]:
+            - textbox [ref=e40]: 2025-01-01
+            - generic [ref=e41]: ~
+            - textbox [ref=e42]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석 실행" [ref=e43] [cursor=pointer]

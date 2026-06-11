@@ -1,0 +1,204 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.1
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 주제 채택 및 초안
+        - listitem [ref=e9] [cursor=pointer]: 3. 복지부 지침 매칭
+        - listitem [ref=e10] [cursor=pointer]: 4. 기획서 고도화 완료
+    - generic [ref=e11]: 강과장님 전용 업무시스템 v3.1
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e14]'
+      - paragraph [ref=e15]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.1)
+    - generic [ref=e17]:
+      - generic [ref=e18]: 📡 데이터 수집 및 동향 탐색 설정
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: 데이터 수집처
+          - generic [ref=e22]:
+            - generic [ref=e23] [cursor=pointer]:
+              - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e24]
+              - text: 네이버·Google 뉴스 (실시간)
+            - generic [ref=e25] [cursor=pointer]:
+              - radio "복지부 공식 보도자료" [ref=e26]
+              - text: 복지부 공식 보도자료
+        - generic [ref=e27]:
+          - generic [ref=e28]: 관심 검색어
+          - textbox "비워두면 TOP 5 자동 발굴" [ref=e29]
+        - generic [ref=e30]:
+          - generic [ref=e31]: 조회 기간
+          - combobox [ref=e32]:
+            - option "최근 1주일"
+            - option "최근 1개월"
+            - option "최근 3개월"
+            - option "직접 지정" [selected]
+        - generic [ref=e33]:
+          - generic [ref=e34]: 기간 직접 지정
+          - generic [ref=e35]:
+            - textbox [ref=e36]: 2025-01-01
+            - generic [ref=e37]: ~
+            - textbox [ref=e38]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석 실행" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - generic [ref=e42]: 📊 핵심 키워드 빈도 분석 (수집 기사 전체 제목 기반)
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - text: 📋 추천 분석 주제 목록
+              - generic [ref=e48]: 총 335건
+            - generic [ref=e49]: 행을 클릭하면 해당 기사 목록이 표시됩니다
+          - table [ref=e50]:
+            - rowgroup [ref=e51]:
+              - row "순위 분석 주제명 기사 수 비율 선택" [ref=e52]:
+                - columnheader "순위" [ref=e53]
+                - columnheader "분석 주제명" [ref=e54]
+                - columnheader "기사 수" [ref=e55]
+                - columnheader "비율" [ref=e56]
+                - columnheader "선택" [ref=e57]
+            - rowgroup [ref=e58]:
+              - row "1 [2025년 종합 과제] 고독사 예방 및 위기가구 분석 - 사각지대 발굴 및 수혜 효과성 검증 99 100% 선택" [ref=e59]:
+                - cell "1" [ref=e60]:
+                  - generic [ref=e61]: "1"
+                - cell "[2025년 종합 과제] 고독사 예방 및 위기가구 분석 - 사각지대 발굴 및 수혜 효과성 검증" [ref=e62]
+                - cell "99" [ref=e63]
+                - cell "100%" [ref=e64]:
+                  - generic [ref=e67]: 100%
+                - cell "선택" [ref=e68]:
+                  - button "선택" [active] [ref=e69] [cursor=pointer]
+              - row "2 [2025년 종합 과제] 기초연금 및 노인 소득보장 분석 - 사각지대 발굴 및 수혜 효과성 검증 94 95% 선택" [ref=e70]:
+                - cell "2" [ref=e71]:
+                  - generic [ref=e72]: "2"
+                - cell "[2025년 종합 과제] 기초연금 및 노인 소득보장 분석 - 사각지대 발굴 및 수혜 효과성 검증" [ref=e73]
+                - cell "94" [ref=e74]
+                - cell "95%" [ref=e75]:
+                  - generic [ref=e78]: 95%
+                - cell "선택" [ref=e79]:
+                  - button "선택" [ref=e80] [cursor=pointer]
+              - row "3 [2025년 종합 과제] 생계급여 및 기초생활보장 분석 - 사각지대 발굴 및 수혜 효과성 검증 37 37% 선택" [ref=e81]:
+                - cell "3" [ref=e82]:
+                  - generic [ref=e83]: "3"
+                - cell "[2025년 종합 과제] 생계급여 및 기초생활보장 분석 - 사각지대 발굴 및 수혜 효과성 검증" [ref=e84]
+                - cell "37" [ref=e85]
+                - cell "37%" [ref=e86]:
+                  - generic [ref=e89]: 37%
+                - cell "선택" [ref=e90]:
+                  - button "선택" [ref=e91] [cursor=pointer]
+              - row "4 [2025년 종합 과제] 아동·청소년 복지 분석 - 사각지대 발굴 및 수혜 효과성 검증 32 32% 선택" [ref=e92]:
+                - cell "4" [ref=e93]:
+                  - generic [ref=e94]: "4"
+                - cell "[2025년 종합 과제] 아동·청소년 복지 분석 - 사각지대 발굴 및 수혜 효과성 검증" [ref=e95]
+                - cell "32" [ref=e96]
+                - cell "32%" [ref=e97]:
+                  - generic [ref=e100]: 32%
+                - cell "선택" [ref=e101]:
+                  - button "선택" [ref=e102] [cursor=pointer]
+              - row "5 [2025년 종합 과제] 의료급여 및 부양의무자 분석 - 사각지대 발굴 및 수혜 효과성 검증 24 24% 선택" [ref=e103]:
+                - cell "5" [ref=e104]:
+                  - generic [ref=e105]: "5"
+                - cell "[2025년 종합 과제] 의료급여 및 부양의무자 분석 - 사각지대 발굴 및 수혜 효과성 검증" [ref=e106]
+                - cell "24" [ref=e107]
+                - cell "24%" [ref=e108]:
+                  - generic [ref=e111]: 24%
+                - cell "선택" [ref=e112]:
+                  - button "선택" [ref=e113] [cursor=pointer]
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - generic [ref=e118]: 🔍 "고독사" 관련 기사 (총 97건, 10페이지)
+            - generic [ref=e119]:
+              - generic [ref=e120]: "날짜 정렬:"
+              - button "▲ 오름차순" [ref=e121] [cursor=pointer]
+              - button "▼ 내림차순" [ref=e122] [cursor=pointer]
+          - table [ref=e123]:
+            - rowgroup [ref=e124]:
+              - row "출처 기사 제목 일자 ↓ 원문" [ref=e125]:
+                - columnheader "출처" [ref=e126]
+                - columnheader "기사 제목" [ref=e127]
+                - columnheader "일자 ↓" [ref=e128] [cursor=pointer]
+                - columnheader "원문" [ref=e129]
+            - rowgroup [ref=e130]:
+              - row "KBS 뉴스 일본은 하루에 60명씩 ‘고독사’…대부분 남성 2025-04-14 뉴스 🔗" [ref=e131]:
+                - cell "KBS 뉴스" [ref=e132]
+                - cell "일본은 하루에 60명씩 ‘고독사’…대부분 남성" [ref=e133]
+                - cell "2025-04-14" [ref=e134]
+                - cell "뉴스 🔗" [ref=e135]:
+                  - link "뉴스 🔗" [ref=e136] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fbHRzWF9pVVoxTklkZThVMlRmZWZUaUo5dS15REJ2ZG5odTVqT0JBemNlUnItS3FJc3JURkRQYVI2c2xXZUpmal9mV0VDZW1YWGF2VVhwSW9POHM?oc=5
+              - row "중앙일보 \"외로운 죽음 2만2000명\"…일본 고독사 80%가 남성이었다 2025-04-12 뉴스 🔗" [ref=e137]:
+                - cell "중앙일보" [ref=e138]
+                - cell "\"외로운 죽음 2만2000명\"…일본 고독사 80%가 남성이었다" [ref=e139]
+                - cell "2025-04-12" [ref=e140]
+                - cell "뉴스 🔗" [ref=e141]:
+                  - link "뉴스 🔗" [ref=e142] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiVkFVX3lxTFBUb05OS1BQakt6LXBZTUc5R0tDYXhkdlBnQWtzNHk2U1BqYTR3c1lIdlIxMEZ4aUs5OWdNRFI1elpWVG5rSWl3MkF6LTlCZmZWOXpQaE5B?oc=5
+              - row "일렉트릭파워 한전, AI 기반 고독사 예방 서비스로 12명의 소중한 생명 살려 2025-04-08 뉴스 🔗" [ref=e143]:
+                - cell "일렉트릭파워" [ref=e144]
+                - cell "한전, AI 기반 고독사 예방 서비스로 12명의 소중한 생명 살려" [ref=e145]
+                - cell "2025-04-08" [ref=e146]
+                - cell "뉴스 🔗" [ref=e147]:
+                  - link "뉴스 🔗" [ref=e148] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiZkFVX3lxTFBkbjBaWWlSTTA4MVBERnNsazk2Q1loVS0ybEE1UFlwWERWb1BNUGdDTjVfa1BOVFp1RUN6U2xVclo4WGhUaU1KT2loSW5oRHlzOV9mQi1WR3lWckxNaDJsTlRIR2Vydw?oc=5
+              - 'row "국제신문 AI 기술로 `고독사` 막는다…한전, 지자체 84곳에 서비스 2025-04-08 뉴스 🔗" [ref=e149]':
+                - cell "국제신문" [ref=e150]
+                - 'cell "AI 기술로 `고독사` 막는다…한전, 지자체 84곳에 서비스" [ref=e151]'
+                - cell "2025-04-08" [ref=e152]
+                - cell "뉴스 🔗" [ref=e153]:
+                  - link "뉴스 🔗" [ref=e154] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMijgFBVV95cUxQZGlvLUtFdDdEaUtPMl9HaDlNdmotSHNkZFFYOVpJTlhMMlctdDlmc2tacVJzOXFURC1nemw4U3JmblBWRjVWMVA5NUJ1Y1pya29lMFh0dWdCRG14UkVSM1FFVzlDSDJDeUlFVkJXOE5wVVNLaTlvMHFJeXpydGUyZTV5SnhHR2YtVU9uZWVB?oc=5
+              - row "연합뉴스 냉장고 문열림으로 국가유공자 안부 확인…고독사 예방대책 2025-04-02 뉴스 🔗" [ref=e155]:
+                - cell "연합뉴스" [ref=e156]
+                - cell "냉장고 문열림으로 국가유공자 안부 확인…고독사 예방대책" [ref=e157]
+                - cell "2025-04-02" [ref=e158]
+                - cell "뉴스 🔗" [ref=e159]:
+                  - link "뉴스 🔗" [ref=e160] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tdmJ4RDNLendjR0l4NFdfYWtuNnJyd1owNDNYSkhpTThGdnVEX1Jzal80MU9sVE4tZjVXeWF4TzJYTFBfV2ZtbDc1d0t5eEhxY0FQd1BWalR1UzDSAWBBVV95cUxOUlpZOHJUcnlFZkxZN0lwT3YwYnZFZmpZUldMTkF1cUhZZmNKcWZVWW5lRFdjWWM0QlZJSjdOZzlEVUhlV2k0MWZzVGtlUmlRdDdMRWIyVTg0Vkl5aFA4TU8?oc=5
+              - row "SBS 뉴스 \"술병 가득\" 고독사 하루 10명…'외로움 해소' 대책 시급 2025-04-02 뉴스 🔗" [ref=e161]:
+                - cell "SBS 뉴스" [ref=e162]
+                - cell "\"술병 가득\" 고독사 하루 10명…'외로움 해소' 대책 시급" [ref=e163]
+                - cell "2025-04-02" [ref=e164]
+                - cell "뉴스 🔗" [ref=e165]:
+                  - link "뉴스 🔗" [ref=e166] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiakFVX3lxTE9MTzlqM3lUVmxIVDJBSm9yeTFEMkRPWExLQ2tNN1JFNDdQZDNxZFhXalRza2ZtazZzSGZ4ZUpZQm9vS25aXzkxbS1pbVVsNnFadks0WkdYVmR5di1sRXZVZFhxYlF2a1NkcXfSAWZBVV95cUxNWDNLUnRoVDBvdmNBVi1zZE9oYjRLR1ZoT0ExcjVzZkx6U1hMN3VhQlRyU0NCOTB0MTJkZkJwNHJqQUpoRGd0ZVNwcHJnRkF3b1dSTGJLQjBUWDcwSy1NeFFhZ001V0E?oc=5
+              - row "조선일보 소리 없는 죽음… 고독사, 마지막까지 외로운 사람들 [긁?] 2025-03-17 뉴스 🔗" [ref=e167]:
+                - cell "조선일보" [ref=e168]
+                - cell "소리 없는 죽음… 고독사, 마지막까지 외로운 사람들 [긁?]" [ref=e169]
+                - cell "2025-03-17" [ref=e170]
+                - cell "뉴스 🔗" [ref=e171]:
+                  - link "뉴스 🔗" [ref=e172] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMikAFBVV95cUxPRmtMNE81Z3hBNUV0bkZ4YjAyNTN2V1ltQTdUYng1RkFnRVd0R3o4aVZsNUV4QWJ4eEZyaTB0RHVUT1FXSVFwTTVHT3I5Z29FdTFTcjJOZ3k0UU5ERE1CVGpwUGFOYkdrNXNGVzU0aGxOWXpXbGFfOHRQSS1aNGFVd3hRYjN3eDdQZTMtaC11dXg?oc=5
+              - row "헬스경향 [노동훈 원장의 사례로 본 재택의료] 고독사 예방, 첫걸음은 이웃의 관심 2025-01-31 뉴스 🔗" [ref=e173]:
+                - cell "헬스경향" [ref=e174]
+                - cell "[노동훈 원장의 사례로 본 재택의료] 고독사 예방, 첫걸음은 이웃의 관심" [ref=e175]
+                - cell "2025-01-31" [ref=e176]
+                - cell "뉴스 🔗" [ref=e177]:
+                  - link "뉴스 🔗" [ref=e178] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiakFVX3lxTE11dWNrdmdQdHZXMm13QXhCcjZpcnhlV3d6bk1icE5ING1HMml3SUdJQ1JUc1dCZEc3YmR2Ui1tNUY1N3k3Z2FwQ3pVWUhNWG1OWXpJd0JpYTJ3WGYtS1RSZnEzNktCb3ZsN1E?oc=5
+              - row "경기일보 [사설] 인천 고독사 年 200명... 사회적 고립부터 걷어내 줘야 2025-01-16 뉴스 🔗" [ref=e179]:
+                - cell "경기일보" [ref=e180]
+                - cell "[사설] 인천 고독사 年 200명... 사회적 고립부터 걷어내 줘야" [ref=e181]
+                - cell "2025-01-16" [ref=e182]
+                - cell "뉴스 🔗" [ref=e183]:
+                  - link "뉴스 🔗" [ref=e184] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE9HZV9LYUhSUmhpSXBka2oybWxWS3hFMGs1ZURTWHRaYmxqcHBDVUZ1M3JveDdfSk0xUUdnMy11RUpKYlVZMWhBeTY1SGxnWFN1c0RpTFVQX09ub1E?oc=5
+              - row "강원도민일보 [고독한 강원, 잊히는 사람들] 1. 프롤로그 2025-01-03 뉴스 🔗" [ref=e185]:
+                - cell "강원도민일보" [ref=e186]
+                - cell "[고독한 강원, 잊히는 사람들] 1. 프롤로그" [ref=e187]
+                - cell "2025-01-03" [ref=e188]
+                - cell "뉴스 🔗" [ref=e189]:
+                  - link "뉴스 🔗" [ref=e190] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiZ0FVX3lxTE53R1FReTFFX0YxdWtqY0dxS3hlYTQ1dzRiSTRPbDF3QWE4SDU1bGVuTUtvNzZyaHJ0UExMTHdOVWhfTW5RdmNmbnJGRUZuUVRYdTFVOEpXNEVMdzA0aUNVU2NIVXRKWk0?oc=5
+          - generic [ref=e191]:
+            - button "◁" [disabled] [ref=e192]
+            - button "1" [ref=e193] [cursor=pointer]
+            - button "2" [ref=e194] [cursor=pointer]
+            - button "3" [ref=e195] [cursor=pointer]
+            - button "4" [ref=e196] [cursor=pointer]
+            - button "5" [ref=e197] [cursor=pointer]
+            - button "6" [ref=e198] [cursor=pointer]
+            - button "7" [ref=e199] [cursor=pointer]
+            - generic [ref=e200]: ...10
+            - button "▷" [ref=e201] [cursor=pointer]
+            - generic [ref=e202]: 1 / 10
+        - button "선택 주제로 초안 작성 ──>" [ref=e115] [cursor=pointer]

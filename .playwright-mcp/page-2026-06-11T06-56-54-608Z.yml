@@ -1,0 +1,107 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.1
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 주제 채택 및 초안
+        - listitem [ref=e9] [cursor=pointer]: 3. 복지부 지침 매칭
+        - listitem [ref=e10] [cursor=pointer]: 4. 기획서 고도화 완료
+    - generic [ref=e11]: 강과장님 전용 업무시스템 v3.1
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e14]'
+      - paragraph [ref=e15]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.1)
+    - generic [ref=e17]:
+      - generic [ref=e18]: 📡 데이터 수집 및 동향 탐색 설정
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: 데이터 수집처
+          - generic [ref=e22]:
+            - generic [ref=e23] [cursor=pointer]:
+              - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e24]
+              - text: 네이버·Google 뉴스 (실시간)
+            - generic [ref=e25] [cursor=pointer]:
+              - radio "복지부 공식 보도자료" [ref=e26]
+              - text: 복지부 공식 보도자료
+        - generic [ref=e27]:
+          - generic [ref=e28]: 관심 검색어
+          - textbox "비워두면 TOP 5 자동 발굴" [ref=e29]: 기초연금
+        - generic [ref=e30]:
+          - generic [ref=e31]: 조회 기간
+          - combobox [ref=e32]:
+            - option "최근 1주일"
+            - option "최근 1개월"
+            - option "최근 3개월"
+            - option "직접 지정" [selected]
+        - generic [ref=e33]:
+          - generic [ref=e34]: 기간 직접 지정
+          - generic [ref=e35]:
+            - textbox [ref=e36]: 2025-01-01
+            - generic [ref=e37]: ~
+            - textbox [ref=e38]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석 실행" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - generic [ref=e42]: 📊 핵심 키워드 빈도 분석 (수집 기사 전체 제목 기반)
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - text: 📋 추천 분석 주제 목록
+              - generic [ref=e48]: 총 100건
+            - generic [ref=e49]: 행을 클릭하면 해당 기사 목록이 표시됩니다
+          - table [ref=e50]:
+            - rowgroup [ref=e51]:
+              - row "순위 분석 주제명 기사 수 비율 선택" [ref=e52]:
+                - columnheader "순위" [ref=e53]
+                - columnheader "분석 주제명" [ref=e54]
+                - columnheader "기사 수" [ref=e55]
+                - columnheader "비율" [ref=e56]
+                - columnheader "선택" [ref=e57]
+            - rowgroup [ref=e58]:
+              - row "1 [2025년 집중분석] '기초연금' × '노인' 연계 위기가구 발굴 모형 30 100% 선택" [ref=e59]:
+                - cell "1" [ref=e60]:
+                  - generic [ref=e61]: "1"
+                - cell "[2025년 집중분석] '기초연금' × '노인' 연계 위기가구 발굴 모형" [ref=e62]
+                - cell "30" [ref=e63]
+                - cell "100%" [ref=e64]:
+                  - generic [ref=e67]: 100%
+                - cell "선택" [ref=e68]:
+                  - button "선택" [ref=e69] [cursor=pointer]
+              - row "2 '기초연금' 분야 '소득' 현황 데이터 기반 사각지대 추정 25 83% 선택" [ref=e70]:
+                - cell "2" [ref=e71]:
+                  - generic [ref=e72]: "2"
+                - cell "'기초연금' 분야 '소득' 현황 데이터 기반 사각지대 추정" [ref=e73]
+                - cell "25" [ref=e74]
+                - cell "83%" [ref=e75]:
+                  - generic [ref=e78]: 83%
+                - cell "선택" [ref=e79]:
+                  - button "선택" [ref=e80] [cursor=pointer]
+              - row "3 '국민연금' 변수 중심 '기초연금' 수혜 격차 및 효과성 검증 14 47% 선택" [ref=e81]:
+                - cell "3" [ref=e82]:
+                  - generic [ref=e83]: "3"
+                - cell "'국민연금' 변수 중심 '기초연금' 수혜 격차 및 효과성 검증" [ref=e84]
+                - cell "14" [ref=e85]
+                - cell "47%" [ref=e86]:
+                  - generic [ref=e89]: 47%
+                - cell "선택" [ref=e90]:
+                  - button "선택" [ref=e91] [cursor=pointer]
+              - row "4 2025년 '기초연금' × '기준' 제도 연계 취약가구 분류 모형 14 47% 선택" [ref=e92]:
+                - cell "4" [ref=e93]:
+                  - generic [ref=e94]: "4"
+                - cell "2025년 '기초연금' × '기준' 제도 연계 취약가구 분류 모형" [ref=e95]
+                - cell "14" [ref=e96]
+                - cell "47%" [ref=e97]:
+                  - generic [ref=e100]: 47%
+                - cell "선택" [ref=e101]:
+                  - button "선택" [ref=e102] [cursor=pointer]
+              - row "5 행복이음 원천 데이터 기반 '기초연금' 내 '인상' 리스크 정량 평가 12 40% 선택" [ref=e103]:
+                - cell "5" [ref=e104]:
+                  - generic [ref=e105]: "5"
+                - cell "행복이음 원천 데이터 기반 '기초연금' 내 '인상' 리스크 정량 평가" [ref=e106]
+                - cell "12" [ref=e107]
+                - cell "40%" [ref=e108]:
+                  - generic [ref=e111]: 40%
+                - cell "선택" [ref=e112]:
+                  - button "선택" [ref=e113] [cursor=pointer]
+        - button "선택 주제로 초안 작성 ──>" [ref=e115] [cursor=pointer]

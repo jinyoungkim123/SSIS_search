@@ -1,0 +1,204 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 🏥 보건복지 분석시스템
+      - generic [ref=e5]: ✅ 서버 연결됨 v3.1
+      - list [ref=e6]:
+        - listitem [ref=e7] [cursor=pointer]: 1. 주제 발굴 (스크랩)
+        - listitem [ref=e8] [cursor=pointer]: 2. 주제 채택 및 초안
+        - listitem [ref=e9] [cursor=pointer]: 3. 복지부 지침 매칭
+        - listitem [ref=e10] [cursor=pointer]: 4. 기획서 고도화 완료
+    - generic [ref=e11]: 강과장님 전용 업무시스템 v3.1
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - 'heading "Phase 1: 분석 주제 발굴" [level=1] [ref=e14]'
+      - paragraph [ref=e15]: 보건복지부 공식 보도자료 채널 및 Google 뉴스 실시간 연동 파이프라인 (v3.1)
+    - generic [ref=e17]:
+      - generic [ref=e18]: 📡 데이터 수집 및 동향 탐색 설정
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: 데이터 수집처
+          - generic [ref=e22]:
+            - generic [ref=e23] [cursor=pointer]:
+              - radio "네이버·Google 뉴스 (실시간)" [checked] [ref=e24]
+              - text: 네이버·Google 뉴스 (실시간)
+            - generic [ref=e25] [cursor=pointer]:
+              - radio "복지부 공식 보도자료" [ref=e26]
+              - text: 복지부 공식 보도자료
+        - generic [ref=e27]:
+          - generic [ref=e28]: 관심 검색어
+          - textbox "비워두면 TOP 5 자동 발굴" [ref=e29]
+        - generic [ref=e30]:
+          - generic [ref=e31]: 조회 기간
+          - combobox [ref=e32]:
+            - option "최근 1주일"
+            - option "최근 1개월"
+            - option "최근 3개월"
+            - option "직접 지정" [selected]
+        - generic [ref=e33]:
+          - generic [ref=e34]: 기간 직접 지정
+          - generic [ref=e35]:
+            - textbox [ref=e36]: 2025-01-01
+            - generic [ref=e37]: ~
+            - textbox [ref=e38]: 2025-04-25
+      - button "🚀 뉴스 스크랩 및 빈도 분석 실행" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - generic [ref=e42]: 📊 핵심 키워드 빈도 분석 (수집 기사 전체 제목 기반)
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]:
+              - text: 📋 추천 분석 주제 목록
+              - generic [ref=e48]: 총 336건
+            - generic [ref=e49]: 행을 클릭하면 해당 기사 목록이 표시됩니다
+          - table [ref=e50]:
+            - rowgroup [ref=e51]:
+              - row "순위 분석 주제명 기사 수 비율 선택" [ref=e52]:
+                - columnheader "순위" [ref=e53]
+                - columnheader "분석 주제명" [ref=e54]
+                - columnheader "기사 수" [ref=e55]
+                - columnheader "비율" [ref=e56]
+                - columnheader "선택" [ref=e57]
+            - rowgroup [ref=e58]:
+              - 'row "1 기초연금 및 노인 소득보장: 소득인정액 기준(228만원) 현황 및 사각지대 분석 (2025) 102 100% 선택" [ref=e332]':
+                - cell "1" [ref=e333]:
+                  - generic [ref=e334]: "1"
+                - 'cell "기초연금 및 노인 소득보장: 소득인정액 기준(228만원) 현황 및 사각지대 분석 (2025)" [ref=e335]'
+                - cell "102" [ref=e336]
+                - cell "100%" [ref=e337]:
+                  - generic [ref=e340]: 100%
+                - cell "선택" [ref=e341]:
+                  - button "선택" [ref=e342] [cursor=pointer]
+              - 'row "2 고독사 예방 및 위기가구: 노인 독거·고립(228만원) 현황 및 사각지대 분석 (2025) 99 97% 선택" [ref=e343]':
+                - cell "2" [ref=e344]:
+                  - generic [ref=e345]: "2"
+                - 'cell "고독사 예방 및 위기가구: 노인 독거·고립(228만원) 현황 및 사각지대 분석 (2025)" [ref=e346]'
+                - cell "99" [ref=e347]
+                - cell "97%" [ref=e348]:
+                  - generic [ref=e351]: 97%
+                - cell "선택" [ref=e352]:
+                  - button "선택" [ref=e353] [cursor=pointer]
+              - 'row "3 생계급여 및 기초생활보장: 수급자 확대·축소(50%) 현황 및 사각지대 분석 (2025) 38 37% 선택" [ref=e354]':
+                - cell "3" [ref=e355]:
+                  - generic [ref=e356]: "3"
+                - 'cell "생계급여 및 기초생활보장: 수급자 확대·축소(50%) 현황 및 사각지대 분석 (2025)" [ref=e357]'
+                - cell "38" [ref=e358]
+                - cell "37%" [ref=e359]:
+                  - generic [ref=e362]: 37%
+                - cell "선택" [ref=e363]:
+                  - button "선택" [ref=e364] [cursor=pointer]
+              - 'row "4 아동·청소년 복지: 사각지대 발굴(100만원) 현황 및 사각지대 분석 (2025) 32 31% 선택" [ref=e365]':
+                - cell "4" [ref=e366]:
+                  - generic [ref=e367]: "4"
+                - 'cell "아동·청소년 복지: 사각지대 발굴(100만원) 현황 및 사각지대 분석 (2025)" [ref=e368]'
+                - cell "32" [ref=e369]
+                - cell "31%" [ref=e370]:
+                  - generic [ref=e373]: 31%
+                - cell "선택" [ref=e374]:
+                  - button "선택" [ref=e375] [cursor=pointer]
+              - 'row "5 의료급여 및 부양의무자: 수급자 확대·축소(30%) 현황 및 사각지대 분석 (2025) 24 24% 선택" [ref=e376]':
+                - cell "5" [ref=e377]:
+                  - generic [ref=e378]: "5"
+                - 'cell "의료급여 및 부양의무자: 수급자 확대·축소(30%) 현황 및 사각지대 분석 (2025)" [ref=e379]'
+                - cell "24" [ref=e380]
+                - cell "24%" [ref=e381]:
+                  - generic [ref=e384]: 24%
+                - cell "선택" [ref=e385]:
+                  - button "선택" [ref=e386] [cursor=pointer]
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - generic [ref=e176]: 🔍 "기초연금" 관련 기사 (총 100건, 10페이지)
+            - generic [ref=e177]:
+              - generic [ref=e178]: "날짜 정렬:"
+              - button "▲ 오름차순" [ref=e179] [cursor=pointer]
+              - button "▼ 내림차순" [ref=e180] [cursor=pointer]
+          - table [ref=e181]:
+            - rowgroup [ref=e182]:
+              - row "출처 기사 제목 일자 ↓ 원문" [ref=e183]:
+                - columnheader "출처" [ref=e184]
+                - columnheader "기사 제목" [ref=e185]
+                - columnheader "일자 ↓" [ref=e186] [cursor=pointer]
+                - columnheader "원문" [ref=e187]
+            - rowgroup [ref=e188]:
+              - row "뉴스1 '줬다 뺏는 기초연금' 개선한다는 정부…\"비수급 빈곤층 소외 우려\" 2025-03-30 뉴스 🔗" [ref=e387]:
+                - cell "뉴스1" [ref=e388]
+                - cell "'줬다 뺏는 기초연금' 개선한다는 정부…\"비수급 빈곤층 소외 우려\"" [ref=e389]
+                - cell "2025-03-30" [ref=e390]
+                - cell "뉴스 🔗" [ref=e391]:
+                  - link "뉴스 🔗" [ref=e392] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiVEFVX3lxTE9qOUJJT3NYVUtsdm8xSnIxZ3RJbVV5MTRGYm55MEYtZUFxMmxkT1M3WnJ4ZzhCeml5MVVjZV9LRS0zbzFYS1ZDTUd2YTA1TzNHOFNhbA?oc=5
+              - row "동아경제 '줬다 뺏는 기초연금' 여전…지난해 67만명 생계급여 삭감:동아경제신문 & daenews.co.kr 2025-03-06 뉴스 🔗" [ref=e393]:
+                - cell "동아경제" [ref=e394]
+                - cell "'줬다 뺏는 기초연금' 여전…지난해 67만명 생계급여 삭감:동아경제신문 & daenews.co.kr" [ref=e395]
+                - cell "2025-03-06" [ref=e396]
+                - cell "뉴스 🔗" [ref=e397]:
+                  - link "뉴스 🔗" [ref=e398] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiRkFVX3lxTFBLLUhaUEFxOHFOc2RkRWkya1hXUGtTLV9CQUYyLVU1Qng4enhCTDh1Q2lTVVhDRW0tblhENHlYN2VfcGVWaEHSAWJBVV95cUxQVlF2ZVpiNTc5bEg3dWVVcV9aeVdTUllVZjQ0emMyYXBDSFdLS3RaaW1nV0RsVlhtRlRZZmw2cmwtaXpOeDNSbzZZLUZYajJERkYzTHRqN3BvR05lbE5sVTRfdw?oc=5
+              - row "이모작뉴스 기초연금, 두텁게 지원 vs 넓게 지원...기초생활보장제도와 통합 논의 2025-02-28 뉴스 🔗" [ref=e399]:
+                - cell "이모작뉴스" [ref=e400]
+                - cell "기초연금, 두텁게 지원 vs 넓게 지원...기초생활보장제도와 통합 논의" [ref=e401]
+                - cell "2025-02-28" [ref=e402]
+                - cell "뉴스 🔗" [ref=e403]:
+                  - link "뉴스 🔗" [ref=e404] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TcGt0bnpEb3ZZd1BsdGFhQXlmOUNBVG5zaUlvcFBNOEs3ZlJick1pUlBISXZkVEN1ZlFTZnBzd0ZUeHBDQ29ER28xN29ubi1UYm9UM1BIYkpGVUVDcy1EeFpkLVRxV3lh0gFsQVVfeXFMT1Bpd2ItakZCTERHN3pnMHN4ZGdMQ2NXa3hnSkJLYWJZMmp0M3NETHdUSTRDekJHZXBpaEZCWnRoS1NHZVg2elZUVUd3TmVlV0VrVVQ0Z296OWtkQjFiNGp5dm5YdXNsVHh3N0lX?oc=5
+              - row "Chosunbiz KDI “기초연금 선정기준, 중위소득 50%로 축소하고 지급액 늘려야” - 조선비즈 2025-02-25 뉴스 🔗" [ref=e405]:
+                - cell "Chosunbiz" [ref=e406]
+                - cell "KDI “기초연금 선정기준, 중위소득 50%로 축소하고 지급액 늘려야” - 조선비즈" [ref=e407]
+                - cell "2025-02-25" [ref=e408]
+                - cell "뉴스 🔗" [ref=e409]:
+                  - link "뉴스 🔗" [ref=e410] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMihgFBVV95cUxPdG1jOVVuQWhmSG5jM0lzRGhfSjZYWnFWOWI2NDluUnNxeUozbzE3bGFtOFdZR1ZwWklZZU9Vdl9JQmIzanlwLTlPendIYTZLcmoxcWlVaHMwOEJCYWgxU2JvcFZMVm1fcE9HTlhwaUpmcVRnSjhsXzhmTndWRHFxVHRYM1FJZ9IBmgFBVV95cUxPWWQ4YWt6NW9mYTJ0SHdmMUlCdFlMVlNxNHBFQTBTQVZIdno2XzF6MC1tOHZ3RE9sU3dSOFJvemZqQ0dVX2l6bFphY1pZUVBZRGpxV2ZTWEIyeTZETElsYlUzcnpya05lb2VhQTJ3SWlYSU1oTFlwX1BaVkZpQllhbkZfQWpHZjQ3cHFQRjJvSVJTeGZTTmxyZGF3?oc=5
+              - row "뉴스1 기초연금 지급에 '국내 거주 기간' 따지겠다는 정부…해외 사례는 2025-02-03 뉴스 🔗" [ref=e411]:
+                - cell "뉴스1" [ref=e412]
+                - cell "기초연금 지급에 '국내 거주 기간' 따지겠다는 정부…해외 사례는" [ref=e413]
+                - cell "2025-02-03" [ref=e414]
+                - cell "뉴스 🔗" [ref=e415]:
+                  - link "뉴스 🔗" [ref=e416] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiVEFVX3lxTFBXR2tGOEVSMTQ5ZmM1NWNnRnJxOXpVelhjVkg2TnZ0VGUxdC12SmR1cFRtTnQtZG9jRV9XUGZtaVlidklEeGNRV0NlNzFkZW1UOG1oMA?oc=5
+              - row "고양신문 [기고] 국민·기초연금 수령액 1월부터 각각 2.3% 인상 2025-01-22 뉴스 🔗" [ref=e417]:
+                - cell "고양신문" [ref=e418]
+                - cell "[기고] 국민·기초연금 수령액 1월부터 각각 2.3% 인상" [ref=e419]
+                - cell "2025-01-22" [ref=e420]
+                - cell "뉴스 🔗" [ref=e421]:
+                  - link "뉴스 🔗" [ref=e422] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiakFVX3lxTFA0UEhXTzBoUklBM3ZmMWx0RXdUR29XekFCRFd1alNad2ZTdy1QSjMtdEEwWURCTWxUQmVhbUN6aU5aS2J0N1RBMVhQemc2NndyMGhKcWRNdFI1Z3ZnRkx1czNPSVRSSTdubVE?oc=5
+              - row "영남일보 [사설] 기초연금 연령 70세 상향하고, 모든 이에게 지급해야 2025-01-21 뉴스 🔗" [ref=e423]:
+                - cell "영남일보" [ref=e424]
+                - cell "[사설] 기초연금 연령 70세 상향하고, 모든 이에게 지급해야" [ref=e425]
+                - cell "2025-01-21" [ref=e426]
+                - cell "뉴스 🔗" [ref=e427]:
+                  - link "뉴스 🔗" [ref=e428] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMia0FVX3lxTE8wc044emJ5UU1OY2dxYndZRDJXTmU5cUxWNU4xcWVJUGs3SF9ZM2NDem13VmpLbzVYYXA4T3I1UGFlQ29PMHJKODVKUk1QUzh2VWhZczlOVzVtazhWaUU2R0FtMS1nQjBhRkNz?oc=5
+              - row "한겨레 노인 기준 65살→70살로 높이면 기초연금 연 6.8조원 절감 2025-01-20 뉴스 🔗" [ref=e429]:
+                - cell "한겨레" [ref=e430]
+                - cell "노인 기준 65살→70살로 높이면 기초연금 연 6.8조원 절감" [ref=e431]
+                - cell "2025-01-20" [ref=e432]
+                - cell "뉴스 🔗" [ref=e433]:
+                  - link "뉴스 🔗" [ref=e434] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMickFVX3lxTE9VNDBMOXlUREtfZjV2ZjM4UFRQM01mbVhrcGVzMzFYWG5lbWQ5dTlDUWxXSS04ZmQ1TmxzQm80SldZMlExaGE2TUprNUdTMG9uS1RLZllwTm1qamhSR19Gc0gwOVV5eTVtTjcxNW9vRlRHQQ?oc=5
+              - row "gonggam.korea.kr 기초연금 수급 기준 완화 1인가구 월 228만 원 이하 2025-01-02 뉴스 🔗" [ref=e435]:
+                - cell "gonggam.korea.kr" [ref=e436]
+                - cell "기초연금 수급 기준 완화 1인가구 월 228만 원 이하" [ref=e437]
+                - cell "2025-01-02" [ref=e438]
+                - cell "뉴스 🔗" [ref=e439]:
+                  - link "뉴스 🔗" [ref=e440] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMixwFBVV95cUxNeTRnZjRGT2JNdnNEUUF1ckxUNHRGdkFTaURkb2FORlBNUC1OSUU4amlvWGpzNjVlamNhdENNZjlYa0V6UWdVZlhkTjVScTVPTThvclpta3IxaXRsVU93cGF6cVR4Vnc3NVBrb3VEalE1bXlTUzBnVGtfS2VVX1hYYVpmNGtwQnNLV2NwYXRreXBNZndaOEwyWE9wNWZyanE0SWg3UWF3MF96SGxNOVFGQjR4blNvTjNFbFhlNDAta2VZQi1GeUtV?oc=5
+              - row "v.daum.net 月 228만원 기초연금, 나도 대상자일까? 2025-01-01 뉴스 🔗" [ref=e441]:
+                - cell "v.daum.net" [ref=e442]
+                - cell "月 228만원 기초연금, 나도 대상자일까?" [ref=e443]
+                - cell "2025-01-01" [ref=e444]
+                - cell "뉴스 🔗" [ref=e445]:
+                  - link "뉴스 🔗" [ref=e446] [cursor=pointer]:
+                    - /url: https://news.google.com/rss/articles/CBMiT0FVX3lxTE1nZnJiYmZTM29DdUZIUHFoUHI1SDBidlRIcFNSV2hrNnBDZ2RKQy1SS2RXWFhKUEdFUllsRWY2RmZUS0RhaWVVWkE5R2hJTlU?oc=5
+          - generic [ref=e249]:
+            - button "◁" [ref=e447] [cursor=pointer]
+            - button "1" [ref=e448] [cursor=pointer]
+            - button "2" [ref=e449] [cursor=pointer]
+            - button "3" [ref=e450] [cursor=pointer]
+            - button "4" [ref=e451] [cursor=pointer]
+            - button "5" [ref=e452] [cursor=pointer]
+            - button "6" [ref=e453] [cursor=pointer]
+            - button "7" [ref=e454] [cursor=pointer]
+            - generic [ref=e455]: ...10
+            - button "▷" [ref=e456] [cursor=pointer]
+            - generic [ref=e457]: 3 / 10
+        - button "선택 주제로 초안 작성 ──>" [ref=e115] [cursor=pointer]
